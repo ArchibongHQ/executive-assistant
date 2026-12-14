@@ -1,19 +1,298 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Executive Assistant</title>
-<style>body{font:15px/1.45 system-ui;margin:0;background:#f6f6f4;color:#171717}
-main{max-width:1100px;margin:auto;padding:24px}.card{background:#fff;border:1px solid #e7e7e2;border-radius:16px;padding:16px;margin:12px 0}
-.dot{width:9px;height:9px;border-radius:50%;background:#0a7d4f;display:inline-block;animation:p 2s infinite}
-@keyframes p{50%{transform:scale(1.5);opacity:.5}}button{border-radius:11px;padding:9px 14px;cursor:pointer}
-button:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}</style></head>
-<body><main><h1>Good morning</h1>
-<p>Demo data, labelled. A real deployment shows only connected data.</p>
-<p><span class="dot"></span> <span id="hb">Heartbeat every 60s</span></p>
-<div class="card"><h3>Needs your yes</h3><ul id="q"></ul></div>
-<div class="card"><h3>What your AI did</h3><p>Gmail triaged · approval queue ranked · nothing sent without a yes.</p></div>
+<meta name="description" content="Agentic life-admin dashboard: what your agents did, what needs your yes, what is coming.">
+<style>
+:root{--bg:#f6f6f4;--surface:#fff;--surface2:#efefec;--text:#171717;--muted:#5c5c58;--border:#e3e3de;--accent:#0a7d4f;--accent-soft:#e4f3ec;--amber:#b26a00;--amber-soft:#fbf0dd;--red:#b3261e;--red-soft:#fbe9e7;--radius:16px;--shadow:0 1px 2px rgba(0,0,0,.05)}
+html[data-theme="dark"]{--bg:#121211;--surface:#1c1c1b;--surface2:#262624;--text:#f2f2ef;--muted:#a8a8a2;--border:#333331;--accent:#3ecf8e;--accent-soft:#14352a;--amber:#f0b35c;--amber-soft:#3a2c14;--red:#ff8a80;--red-soft:#3d1a17;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent)}
+button{font:inherit;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:11px;padding:8px 14px;min-height:44px;cursor:pointer;transition:transform .2s ease-out,background .2s ease-out}
+button:hover{background:var(--surface2)}
+button:active{transform:scale(.96)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] button.primary{color:#0b2017;font-weight:600}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:64px 1fr;min-height:100vh}
+/* Left rail */
+.rail{border-right:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px;position:sticky;top:0;height:100vh}
+.rail .logo{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+html[data-theme="dark"] .rail .logo{color:#0b2017}
+.rail button{width:44px;height:44px;padding:0;border:none;background:none;font-size:18px;position:relative;border-radius:12px}
+.rail button[aria-current="page"]{background:var(--accent-soft)}
+.rail .badge{position:absolute;top:2px;right:2px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 4px}
+.rail .spacer{flex:1}
+main{max-width:1180px;width:100%;margin:0 auto;padding:24px 24px 48px}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+h1{font-size:28px;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:4px 0 0}
+.demo-tag{display:inline-block;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:8px}
+.ask{display:flex;gap:8px;margin:18px 0 4px}
+.ask input{flex:1;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);min-height:48px}
+.ask kbd{color:var(--muted);font-size:12px;align-self:center}
+/* Heartbeat */
+.heartbeat{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2s ease-out infinite}
+.dot.amber{background:var(--amber)} .dot.alert{background:var(--red)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-soft)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.heartbeat .count{font-variant-numeric:tabular-nums;color:var(--muted)}
+/* Cards + stagger (40ms) */
+.grid{display:grid;gap:14px;margin-top:16px}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cols{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);animation:rise .3s ease-out both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{font-size:15px;margin:0 0 10px}
+.card h2 .hint{color:var(--muted);font-weight:400;font-size:12px}
+.metric .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.metric .value{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;border-radius:8px;padding:0 4px;margin-left:-4px}
+.metric .note{color:var(--muted);font-size:13px}
+.flash{animation:flash .6s ease-out}
+@keyframes flash{0%{background:var(--accent-soft)}100%{background:transparent}}
+/* Approval queue */
+.queue{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.queue li{border:1px solid var(--border);border-radius:14px;padding:12px 14px;animation:rise .3s ease-out both;animation-delay:calc(var(--i,0)*40ms)}
+.queue .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.queue .title{font-weight:600}
+.queue .why{color:var(--muted);font-size:13px;margin-top:2px}
+.chip{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:20px;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.chip.high{background:var(--red-soft);color:var(--red)}
+.chip.med{background:var(--amber-soft);color:var(--amber)}
+.chip.low{background:var(--accent-soft);color:var(--accent)}
+.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.actions button{min-height:40px;padding:6px 14px}
+.empty{color:var(--muted);border:1px dashed var(--border);border-radius:14px;padding:18px;text-align:center}
+.empty strong{color:var(--text);display:block;margin-bottom:4px}
+/* Feed + timeline */
+.feed,.timeline{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feed li,.timeline li{display:flex;gap:10px;animation:rise .3s ease-out both;animation-delay:calc(var(--i,0)*40ms)}
+.feed .when,.timeline .when{color:var(--muted);font-size:12px;white-space:nowrap;padding-top:2px;min-width:64px}
+.feed .what small,.timeline .what small{display:block;color:var(--muted)}
+.undo{margin-left:auto;min-height:32px;padding:2px 10px;font-size:13px}
+/* Connector strip */
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.conn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:13px}
+.conn .cdot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.conn.ok .cdot{background:var(--accent)} .conn.need .cdot{background:var(--amber)}
+.conn small{color:var(--muted)}
+footer{color:var(--muted);font-size:12px;margin-top:28px}
+@media (max-width:640px){.layout{grid-template-columns:1fr}.rail{flex-direction:row;height:auto;position:static;border-right:none;border-bottom:1px solid var(--border);padding:8px 12px;overflow-x:auto}.rail .spacer{display:none}main{padding:16px 14px 40px}}
+@media (prefers-reduced-motion:reduce){
+  /* Gentler, not frozen: keep state changes readable, drop travel + pulse spread */
+  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+  .dot{animation:none}
+  button:active{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="rail" aria-label="Domains">
+    <div class="logo" aria-hidden="true">EA</div>
+    <button aria-current="page" title="Home">⌂</button>
+    <button title="Approvals" id="rail-approvals">✓<span class="badge" id="rail-badge">3</span></button>
+    <button title="Calendar">▦</button>
+    <button title="Documents">▤</button>
+    <button title="Health">♥</button>
+    <button title="Money">◉</button>
+    <button title="House">⌂</button>
+    <button title="Cars">▣</button>
+    <button title="Family">◎</button>
+    <div class="spacer"></div>
+    <button id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
+  </nav>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h1><span id="greeting">Good morning</span><span class="demo-tag">DEMO</span></h1>
+        <p class="sub" id="summary">Demo data, labelled. A real deployment shows only connected data — nothing here is a real person, balance or deadline.</p>
+      </div>
+      <div class="heartbeat" role="status" aria-label="Heartbeat status">
+        <span class="dot" id="hb-dot"></span>
+        <span id="hb-text">Heartbeat OK</span>
+        <span class="count" id="hb-count">next ping in 60s</span>
+      </div>
+    </div>
+
+    <form class="ask" id="ask-form">
+      <input id="ask" type="text" placeholder="Ask anything — “what expires this month?”" aria-label="Ask anything" autocomplete="off">
+      <kbd>⌘K</kbd>
+      <button class="primary" type="submit">Ask</button>
+    </form>
+    <p class="sub" id="ask-answer" hidden></p>
+
+    <section class="grid metrics" aria-label="Key numbers">
+      <div class="card metric" style="--i:0"><div class="label">Needs your yes</div><div class="value" id="m-approvals" data-target="3">0</div><div class="note">ranked by urgency</div></div>
+      <div class="card metric" style="--i:1"><div class="label">Handled overnight</div><div class="value" data-target="42">0</div><div class="note">DEMO · all logged, undoable</div></div>
+      <div class="card metric" style="--i:2"><div class="label">Inbox unread</div><div class="value" data-target="128">0</div><div class="note">DEMO · Primary only</div></div>
+      <div class="card metric" style="--i:3"><div class="label">Expiring ≤ 90 days</div><div class="value" data-target="2">0</div><div class="note">DEMO · papers + insurance</div></div>
+      <div class="card metric" style="--i:4"><div class="label">Heartbeat</div><div class="value" id="m-hb">60s</div><div class="note" id="m-hb-note">one ping per minute</div></div>
+      <div class="card metric" style="--i:5"><div class="label">Domains connected</div><div class="value" data-target="1">0</div><div class="note">of 18 · connect more below</div></div>
+    </section>
+
+    <!-- Approval queue first: the one place a human must decide -->
+    <section class="grid" aria-label="Approval queue">
+      <div class="card" style="--i:0">
+        <h2>Needs your yes <span class="hint">DEMO items · approve, edit or reject — nothing sends, deletes or pays without you</span></h2>
+        <ul class="queue" id="queue"></ul>
+        <div class="empty" id="queue-empty" hidden><strong>Queue clear</strong>Nothing needs you right now. New items land here ranked by urgency × deadline.</div>
+      </div>
+    </section>
+
+    <section class="grid cols">
+      <div class="card" style="--i:0">
+        <h2>What your AI did <span class="hint">DEMO feed · every action logged with undo</span></h2>
+        <ul class="feed" id="feed"></ul>
+      </div>
+      <div class="card" style="--i:1">
+        <h2>Coming up <span class="hint">30 / 90 / 365 days, all domains</span></h2>
+        <ul class="timeline" id="timeline"></ul>
+      </div>
+    </section>
+
+    <section class="grid cols" aria-label="Domains">
+      <div class="card" style="--i:0"><h2>Health</h2>
+        <div class="empty"><strong>Not connected</strong>No health data yet — and none invented. Connect Apple Health sync or upload labs to light this up.<div class="actions" style="justify-content:center"><button>Connect health</button></div></div>
+      </div>
+      <div class="card" style="--i:1"><h2>Money</h2>
+        <div class="empty"><strong>Not connected</strong>No bank login, ever. Upload a statement and categorisation, subscriptions and tax tracking start from it.<div class="actions" style="justify-content:center"><button>Upload statement</button></div></div>
+      </div>
+      <div class="card" style="--i:2"><h2>Family</h2>
+        <div class="empty"><strong>Not set up</strong>Add family members and choose, per domain, who sees what. Nobody is added for you.<div class="actions" style="justify-content:center"><button>Add family</button></div></div>
+      </div>
+    </section>
+
+    <div class="strip" aria-label="Connector status">
+      <span class="conn ok"><span class="cdot"></span>Gmail <small>connected · DEMO</small></span>
+      <span class="conn need"><span class="cdot"></span>Apple Health <small>needs your tap</small></span>
+      <span class="conn"><span class="cdot"></span>iCloud <small>not connected</small></span>
+      <span class="conn"><span class="cdot"></span>Money <small>statement upload</small></span>
+      <span class="conn"><span class="cdot"></span>Cars / House <small>registers empty</small></span>
+    </div>
+
+    <footer>Executive Assistant · user-agnostic · bring your own AI (any OpenAI-compatible endpoint) or let any agent drive it via MCP/CLI · deterministic core, model for judgement only · MIT.</footer>
+  </main>
+</div>
+
 <script>
-const items=[["Passport renewal window opens","deadline"],["Invoice due Friday","money"],["Weekly digest","newsletter"]];
-q.innerHTML=items.map((x,i)=>`<li>${x[0]} <small>(${x[1]})</small> <button onclick="this.parentNode.remove()">Approve</button></li>`).join('');
-let l=60,last=new Date();setInterval(()=>{l--;if(l<=0){l=60;last=new Date()}
-hb.textContent='Heartbeat OK · last ping '+last.toLocaleTimeString()+' · next in '+l+'s'},1000);
-</script></main></body></html>
+"use strict";
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Theme: stored choice wins, else system */
+const root = document.documentElement;
+try {
+  const saved = localStorage.getItem("ea-theme");
+  if (saved) root.dataset.theme = saved;
+  else if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
+} catch (e) { /* storage unavailable (e.g. sandboxed frame): theme still toggles in-session */ }
+document.getElementById("theme").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("ea-theme", root.dataset.theme); } catch (e) {}
+});
+
+/* Greeting by local hour */
+const hour = new Date().getHours();
+document.getElementById("greeting").textContent =
+  hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+
+/* Rolling numbers: 600ms ease-out count-up, instant under reduced motion */
+function roll(el, target) {
+  if (reduced || target === 0) { el.textContent = target.toLocaleString(); return; }
+  const start = performance.now(), dur = 600;
+  (function frame(now) {
+    const t = Math.min(1, (now - start) / dur), eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(target * eased).toLocaleString();
+    if (t < 1) requestAnimationFrame(frame);
+  })(start);
+}
+document.querySelectorAll(".metric .value[data-target]").forEach(el => roll(el, +el.dataset.target));
+
+function flash(el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+
+/* Approval queue (DEMO). Decisions update counts + feed locally;
+   a real deployment posts to the approval API with the owner's token. */
+const queue = [
+  { id: "q1", title: "Archive 62 unread Promotions threads", why: "Bulk action · reversible · exact count shown before you decide", risk: "low", chip: "ARCHIVE" },
+  { id: "q2", title: "Passport renewal window opens in 74 days", why: "DEMO deadline · papers domain · book the appointment slot?", risk: "med", chip: "DEADLINE" },
+  { id: "q3", title: "Reply draft ready: invoice query", why: "DEMO draft · sending always needs your yes, edit first if you like", risk: "high", chip: "SEND" }
+];
+const feed = [
+  { when: "06:00", what: "Daily brief compiled", small: "DEMO · 42 items triaged, 3 need you" },
+  { when: "05:58", what: "Inbox classified deterministically", small: "deadline / security / money first · no model call" },
+  { when: "05:57", what: "Heartbeat healthy all night", small: "60s ping · 0 misses" }
+];
+const timeline = [
+  { when: "7 days", what: "Insurance renewal quote due", small: "DEMO · house domain" },
+  { when: "30 days", what: "Car service interval", small: "DEMO · cars register" },
+  { when: "90 days", what: "Passport renewal window", small: "DEMO · papers domain" },
+  { when: "365 days", what: "Tax year closes", small: "DEMO · money domain" }
+];
+
+const queueEl = document.getElementById("queue");
+function renderQueue() {
+  queueEl.innerHTML = queue.map((q, i) =>
+    `<li style="--i:${i}"><div class="row"><div><div class="title">${q.title}</div>` +
+    `<div class="why">${q.why}</div></div><span class="chip ${q.risk}">${q.chip}</span></div>` +
+    `<div class="actions"><button class="primary" data-act="approve" data-id="${q.id}">Approve</button>` +
+    `<button data-act="edit" data-id="${q.id}">Edit</button>` +
+    `<button data-act="reject" data-id="${q.id}">Reject</button></div></li>`).join("");
+  document.getElementById("queue-empty").hidden = queue.length > 0;
+  const m = document.getElementById("m-approvals");
+  m.textContent = queue.length; flash(m);
+  const badge = document.getElementById("rail-badge");
+  badge.textContent = queue.length; badge.style.display = queue.length ? "" : "none";
+}
+queueEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-act]"); if (!btn) return;
+  const idx = queue.findIndex(q => q.id === btn.dataset.id); if (idx < 0) return;
+  const [item] = queue.splice(idx, 1);
+  feed.unshift({ when: "now", what: `${btn.dataset.act === "reject" ? "Rejected" : btn.dataset.act === "edit" ? "Sent back for edit" : "Approved"}: ${item.title}`,
+                 small: "DEMO · logged in audit trail" });
+  renderQueue(); renderFeed();
+});
+function renderFeed() {
+  document.getElementById("feed").innerHTML = feed.slice(0, 6).map((f, i) =>
+    `<li style="--i:${i}"><span class="when">${f.when}</span><span class="what">${f.what}<small>${f.small}</small></span>` +
+    `<button class="undo">Undo</button></li>`).join("");
+}
+document.getElementById("timeline").innerHTML = timeline.map((t, i) =>
+  `<li style="--i:${i}"><span class="when">${t.when}</span><span class="what">${t.what}<small>${t.small}</small></span></li>`).join("");
+renderQueue(); renderFeed();
+
+/* Ask bar: honest in demo — no model connected, so say so */
+document.getElementById("ask-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = document.getElementById("ask").value.trim(); if (!q) return;
+  const a = document.getElementById("ask-answer");
+  a.hidden = false;
+  a.textContent = "DEMO: no AI connected in this page. Connect your own OpenAI-compatible endpoint, or drive it with your agent via MCP/CLI, and answers come from your real data.";
+});
+addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("ask").focus(); }
+});
+
+/* Heartbeat: one ping per minute, visible countdown.
+   Production: server script pings; 3 misses = amber, 10 = alert. */
+let secs = 60, misses = 0, lastPing = new Date();
+const hbText = document.getElementById("hb-text"), hbCount = document.getElementById("hb-count"),
+      hbDot = document.getElementById("hb-dot"), mHb = document.getElementById("m-hb"),
+      mHbNote = document.getElementById("m-hb-note");
+setInterval(() => {
+  secs--;
+  if (secs <= 0) {
+    secs = 60; lastPing = new Date(); misses = 0;
+    hbDot.className = "dot";
+    hbText.textContent = "Heartbeat OK · last ping " + lastPing.toLocaleTimeString();
+    mHb.textContent = "60s"; flash(mHb);
+    mHbNote.textContent = "last ping " + lastPing.toLocaleTimeString();
+  }
+  hbCount.textContent = "next ping in " + secs + "s";
+}, 1000);
+</script>
+</body>
+</html>
