@@ -2,7 +2,7 @@
 
 # Executive Assistant
 
-### Your personal life operating system
+**Executive Assistant is an agentic workflow with a web dashboard to help busy professionals keep health, money, family, documents and daily admin in one place with an approval queue that asks a human only where a human should decide.**
 
 **An agentic workflow with a dashboard face.** It automates the admin of a whole
 life — health, routine, family, kids, money, tax, documents, papers, cars, house,
