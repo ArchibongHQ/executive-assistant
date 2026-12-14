@@ -9,6 +9,10 @@ from __future__ import annotations
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from triage import ApprovalQueue, Heartbeat, classify
+from health import HealthData, summarize as health_summarize
+from money import domain_status as money_domain_status
+from vault import Vault
+from emergency import EmergencyPack
 
 QUEUE = ApprovalQueue(); BEAT = Heartbeat(60)
 WRITE_TOOLS = {"decide_approval", "send", "pay", "delete", "submit"}
@@ -31,10 +35,19 @@ def call(tool: str, args: dict) -> dict:
         return BEAT.ping()
     if tool == "domain_status":
         return {"domains": "see README; unconnected domains report honestly"}
+    if tool == "health_summary":
+        return health_summarize(HealthData())
+    if tool == "money_status":
+        return money_domain_status([])
+    if tool == "vault_alerts":
+        return {"alerts": Vault().alerts()}
+    if tool == "emergency_summary":
+        return EmergencyPack().summary_view()
     return {"error": f"unknown tool {tool}"}
 
 TOOLS = ["triage_message", "list_approvals", "decide_approval",
-         "heartbeat", "domain_status"]
+         "heartbeat", "domain_status", "health_summary", "money_status",
+         "vault_alerts", "emergency_summary"]
 
 if __name__ == "__main__":  # JSON lines over stdio
     for line in sys.stdin:
