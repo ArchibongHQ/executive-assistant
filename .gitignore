@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.env*
+credentials*
+*secret*
+*.pem
+*.key
+data/
+*.sqlite
+node_modules/
+dist/
+.DS_Store
