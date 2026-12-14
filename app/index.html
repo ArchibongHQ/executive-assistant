@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Executive Assistant</title>
+<style>body{font:15px/1.45 system-ui;margin:0;background:#f6f6f4;color:#171717}
+main{max-width:1100px;margin:auto;padding:24px}.card{background:#fff;border:1px solid #e7e7e2;border-radius:16px;padding:16px;margin:12px 0}
+.dot{width:9px;height:9px;border-radius:50%;background:#0a7d4f;display:inline-block;animation:p 2s infinite}
+@keyframes p{50%{transform:scale(1.5);opacity:.5}}button{border-radius:11px;padding:9px 14px;cursor:pointer}
+button:active{transform:scale(.96)}@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}</style></head>
+<body><main><h1>Good morning</h1>
+<p>Demo data, labelled. A real deployment shows only connected data.</p>
+<p><span class="dot"></span> <span id="hb">Heartbeat every 60s</span></p>
+<div class="card"><h3>Needs your yes</h3><ul id="q"></ul></div>
+<div class="card"><h3>What your AI did</h3><p>Gmail triaged · approval queue ranked · nothing sent without a yes.</p></div>
+<script>
+const items=[["Passport renewal window opens","deadline"],["Invoice due Friday","money"],["Weekly digest","newsletter"]];
+q.innerHTML=items.map((x,i)=>`<li>${x[0]} <small>(${x[1]})</small> <button onclick="this.parentNode.remove()">Approve</button></li>`).join('');
+let l=60,last=new Date();setInterval(()=>{l--;if(l<=0){l=60;last=new Date()}
+hb.textContent='Heartbeat OK · last ping '+last.toLocaleTimeString()+' · next in '+l+'s'},1000);
+</script></main></body></html>
