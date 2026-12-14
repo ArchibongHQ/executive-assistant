@@ -183,3 +183,14 @@ current in the same PR as the change it describes.
 ## License
 
 MIT — see `LICENSE`. Copyright (c) 2026 Peter Archibong.
+
+## Bring your own AI / drive it with your agent
+
+User-agnostic: no name, mailbox, family or currency baked in; first run
+asks, answers live in the user's own store. Power it three ways:
+(1) **Driver mode** — Muse, Grok, Dots, Claude, Claude Code, Codex,
+OpenCode or any agent drives it natively via MCP/CLI (`AGENT.md`),
+no LLM inside; (2) **Bring your own AI** — any OpenAI-compatible endpoint
+in `config.toml` (base URL + model, key in env/vault only, see
+`config.example.toml` and `src/providers.py`); (3) **Deterministic only**
+— triage, queue and heartbeat need no model at all.

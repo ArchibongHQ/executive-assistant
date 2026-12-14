@@ -1,0 +1,16 @@
+# Copy to config.toml. No secrets in this file, ever.
+[user]
+name = ""
+timezone = "UTC"
+domains = ["health","money","papers","family","house","cars","work"]
+
+[provider]            # optional: bring your own AI, any OpenAI-compatible endpoint
+base_url = "https://api.openai.com/v1"
+model = ""            # empty = deterministic / driver mode
+api_key_env = "EA_API_KEY"   # env var NAME only; key lives in env/vault
+wire_api = "chat"     # chat | responses
+
+[heartbeat]
+interval_seconds = 60
+amber_after_misses = 3
+alert_after_misses = 10
