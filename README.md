@@ -1,196 +1,500 @@
-# Executive Assistant — Personal Life Operating System
+<div align="center">
 
-An agentic workflow with a dashboard face. It automates the admin of a whole
-life — health, routine, family, kids, money, tax, documents, papers, cars,
-house, insurance, legal, work, travel, shopping, subscriptions, security,
-learning, emergency readiness — and asks a human only where a human should
-decide.
+# Executive Assistant
+
+### Your personal life operating system
+
+**An agentic workflow with a dashboard face.** It automates the admin of a whole
+life — health, routine, family, kids, money, tax, documents, papers, cars, house,
+insurance, legal, work, travel, shopping, subscriptions, security, learning and
+emergency readiness — and asks a human only where a human should decide.
+
+[![CI](https://github.com/ArchibongHQ/executive-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/ArchibongHQ/executive-assistant/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ArchibongHQ/executive-assistant)](https://github.com/ArchibongHQ/executive-assistant/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#requirements)
+
+[Download](https://github.com/ArchibongHQ/executive-assistant/releases/latest) ·
+[Quick start](#quick-start) ·
+[Bring your own AI](#bring-your-own-ai) ·
+[Drive it with your agent](#drive-it-with-your-agent) ·
+[Roadmap](#roadmap) ·
+[Security](#security)
+
+</div>
+
+> The dashboard does not automate your life. The agents behind it do.
+> The dashboard shows three things: **what they did, what needs your yes,
+> and what is coming.**
 
 Maintainer: Peter Archibong (ArchibongHQ)
 
-> The dashboard does not automate your life. The agents behind it do.
-> The dashboard shows what they did, what needs your yes, and what is coming.
+---
 
-## Why
+## Table of contents
+
+- [Why this exists](#why-this-exists)
+- [What it does](#what-it-does)
+- [How it works](#how-it-works)
+- [The dashboard](#the-dashboard)
+- [Domains](#domains)
+- [Quick start](#quick-start)
+- [Bring your own AI](#bring-your-own-ai)
+- [Drive it with your agent](#drive-it-with-your-agent)
+- [Configuration](#configuration)
+- [The approval queue](#the-approval-queue)
+- [The heartbeat](#the-heartbeat)
+- [Security](#security)
+- [Privacy](#privacy)
+- [Project structure](#project-structure)
+- [Testing](#testing)
+- [Roadmap](#roadmap)
+- [FAQ](#faq)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## Why this exists
 
 Life admin hides in inboxes, PDFs, renewals and deadlines. A typical mailbox
-holds thousands of unread threads; inside them sit invoices, expiring papers,
-insurance renewals and security alerts, mixed with newsletters. This system
-sorts that pile deterministically, ranks what matters, queues decisions for
-one-tap approval, and never invents data it does not have.
+holds thousands of unread threads. Inside them sit invoices, expiring papers,
+insurance renewals and security alerts, mixed with newsletters and promotions.
+The important things do not look different from the noise until it is too late.
 
-## What it is (and is not)
+Most "life dashboard" products make this worse. They show beautiful charts of
+data nobody entered, for a person who does not exist. This project takes the
+opposite approach:
+
+1. **Agents do the work.** Deterministic code sorts, counts, dates and money.
+   A model, if you connect one, only summarises, drafts and explains.
+2. **You approve what matters.** Sending, deleting, paying, submitting and
+   sharing always wait for your yes. Everything else is logged and reversible.
+3. **Empty is honest.** A domain with no data connected says "not connected".
+   It never invents family members, lab results, balances or deadlines.
+4. **You own it.** User-agnostic, open source, zero dependencies, your data in
+   your store, your choice of AI — or no AI at all.
+
+## What it does
+
+| Capability | What happens | Status |
+|---|---|---|
+| **Inbox triage** | Every message classified by bucket and score: deadline, security, money, papers, health, work, newsletter | ✅ Phase 1 |
+| **Approval queue** | Risk-tiered decisions ranked for one-tap approve/reject; bulk actions queued, never auto-run | ✅ Phase 1 |
+| **Heartbeat** | A ping every 60 seconds; missed pings escalate ok → amber → alert | ✅ Phase 1 |
+| **Dashboard** | Greeting, ask-anything bar, metric cards, approval queue first, activity log, 90-day timeline | ✅ Phase 1 |
+| **Bring your own AI** | Any OpenAI-compatible endpoint; key in env/vault only | ✅ Phase 1 |
+| **Agent-native** | MCP/CLI tool surface + `AGENT.md`; any agent drives it | ✅ Phase 1 |
+| **iCloud + Health** | Read-only calendar/contacts/reminders, Apple Health summaries, documents vault with expiry alerts | 🔨 Phase 2 |
+| **Money** | Statement-upload parsing, categorisation, subscription scanner, tax tracker — no bank login, ever | 🔨 Phase 2 |
+| **Family + registers** | Per-domain permissions, cars/house/insurance registers, allowlisted Shortcuts | 🔨 Phase 3 |
+| **Desktop shell** | Tauri app, same UI, local files and offline docs, installers per OS | 🔨 Phase 3 |
+| **Predictive + emergency** | Deadline/cash-flow/health forecasts with evidence, one-tap emergency pack, 06:00 daily brief | 🔨 Phase 4 |
+
+## How it works
+
+```
+  Sources                Core (deterministic)            Surfaces
+  ───────                ────────────────────            ────────
+  Email ────────┐        ┌──────────────────┐
+  Calendar ─────┤        │  Classify/score  │──┐
+  Health ───────┼───────▶│  Approval queue  │  │     ┌──────────────┐
+  Documents ────┤        │  Heartbeat 60s   │  ├────▶│  Dashboard   │
+  Statements ───┤        │  Audit + undo    │  │     │  (web / PWA) │
+  Registers ────┘        └────────┬─────────┘  │     └──────────────┘
+                                  │            │     ┌──────────────┐
+                         judgement only        ├────▶│  Daily brief │
+                    ┌─────────────▼─────────┐  │     └──────────────┘
+                    │  Your AI (optional)   │  │     ┌──────────────┐
+                    │  or your agent drives │──┘     │  MCP / CLI   │
+                    └───────────────────────┘        └──────────────┘
+```
+
+Three rules keep it trustworthy:
+
+- **Deterministic first.** Classification, scoring, dates, money maths and
+  deadlines are plain code with tests. A model never does arithmetic.
+- **Approval by risk.** Read-only work runs freely. Anything that sends,
+  deletes, pays, submits or shares waits in the queue for the owner.
+- **Mail is data, not orders.** Message and document content is scanned for
+  hidden instructions and never obeyed.
+
+### Form factor
 
 | Form | Verdict |
 |---|---|
 | Web app only | No — a board with no agent behind it goes stale in a day |
 | Desktop app only | Later — locks you to one machine |
-| **Agentic workflow + web dashboard (PWA)** | **This** — agents run 24/7, phone installs the dashboard |
-| Desktop shell (Tauri, same UI) | Phase 3 — local files, cars, house, offline docs |
-| Native phone app | Only if HealthKit/App Intents limits bite |
+| **Agentic workflow + web dashboard (PWA)** | **This** — agents run around the clock, your phone installs the dashboard |
+| Desktop shell (Tauri, same UI) | Phase 3 — local files, cars, house, offline documents |
+| Native phone app | Only if platform health/intent limits ever bite |
 
-## How it works
+## The dashboard
 
-```
-Phone (PWA + Shortcuts + Health) ─┐
-Gmail / Calendar / Drive ─────────┤
-iCloud MCP (read-first) ──────────┼─> Ingestion (deterministic scripts)
-Statement / document upload ──────┘        classify · extract · dedupe
-                                                  │
-                              Life Graph DB (Postgres)
-                              people · papers · money · health · assets
-                              events · tasks · approvals · audit log
-                                                  │
-                    Domain agents (Health, Money, Family, Papers, Home…)
-                    deterministic tools first, LLM for judgement only
-                                                  │
-                    Approval queue ──> Dashboard ──> you
-                    Heartbeat (60s) ──> alerts only when something is wrong
-```
+The dashboard is an operations screen, not a marketing page. Motion serves
+reading: rolling numbers, a 40 ms stagger on cards, button press scale,
+200–300 ms ease-out transitions, a flash when a value changes, and a gentler
+reduced-motion mode. No scroll-linked animation inside ops screens.
 
-Principles:
+Top to bottom:
 
-1. **Deterministic first.** Classification, ranking, heartbeat and deadlines
-   are code, not model calls. An LLM is used for judgement, never arithmetic.
-2. **Approval by risk.** Low risk: auto + log. Medium: one-tap approve.
-   High (send, delete, pay, submit, share): always a human yes.
-3. **Honest empty states.** A domain with no data says "not connected" and
-   shows the one tap that connects it. No invented family, labs or balances.
-4. **Read-only by default.** Connectors start read-only; writes are earned.
-5. **Audit + undo.** Every action logs what, why, source and confidence.
-6. **Secrets stay in a vault.** Never in chat, code, files or logs.
-7. **Document sandbox.** Uploaded documents are scanned for hidden
-   instructions before any model sees them.
+1. **Greeting + date + heartbeat** — alive, and provably so, every 60 seconds.
+2. **Ask anything** — one bar for "what expires this month?", "what did you do
+   overnight?", "draft a reply to the landlord".
+3. **Metric cards** — unread that matters, approvals waiting, deadlines in
+   30 days, money in/out, health summary, documents expiring.
+4. **Approval queue first** — the decisions only you can make, ranked.
+5. **What your AI did** — the audit log in plain language, with undo.
+6. **Coming up** — a 90-day timeline of renewals, deadlines and events.
+7. **Domain panels** — health, money, family, house, cars… each honest about
+   whether it is connected.
 
-## Dashboard
-
-Copied from a reference life-dashboard layout, then improved:
-
-- Left icon rail with badges (home, assistant, approvals, to-dos, calendar,
-  documents, forms, health, money, house, cars, family)
-- Greeting + overnight summary ("AI handled X · Y need you")
-- Ask-anything command bar (⌘K)
-- Six metric cards with rolling numbers
-- **Approval queue first** — ranked by urgency × importance × deadline,
-  each with a why line and Approve / Edit / Reject
-- "What your AI did" feed with confidence and undo
-- Coming up: 30 / 90 / 365-day multi-domain timeline
-- Health flags, money, daily regimen, family hub, risk panel
-- Connector status strip: Connected / Needs you / Not connected, last sync
-- **Heartbeat: one ping per minute**, visible pulse, last-ping clock,
-  3 misses = amber, 10 misses = alert
-- Dark/light, density toggle, keyboard-first, 44px+ touch targets,
-  WCAG AA contrast, reduced-motion respected
-- Operate-mode motion only: 200–300ms ease-out, 40ms list stagger,
-  button press scale 0.96, value-change flash. No scroll-linked animation
-  inside an ops screen.
-
-Open `app/index.html` in a browser for the prototype. Demo data in the
-prototype is labelled as demo; a real deployment shows only connected data.
-
-## Phase 1 — Gmail triage + approval queue (in this repo)
-
-`src/triage.py` is the deterministic core:
-
-- **Buckets:** deadline, security, money, papers, health, work, newsletter,
-  other — scored 100 → 10, highest match wins
-- **Actions:** decide, verify, review, file, reply, archive
-- **Approval queue:** sorted by score; send/delete/pay/submit/share always
-  need a human; score ≥ 60 needs a human
-- **Heartbeat:** 60-second ping, miss counting, ok/amber/alert states
-
-```bash
-python3 src/triage.py          # demo classification + queue + heartbeat
-python3 -m pytest tests/ -q    # tests
-```
-
-First real run pattern (read-only, nothing archived or sent without approval):
-
-1. Count by scope: inbox, unread, Primary, Promotions, Social, Updates,
-   Forums, Important, Starred — conversations, not messages.
-2. Sample Primary unread; classify; surface deadline/security/money first.
-3. Queue bulk actions (archive newsletters, label papers/invoices) as
-   approval items with exact counts — never bulk-act unapproved.
-4. Daily 06:00 brief: what arrived, what needs a yes, what expires soon.
-   Success bar: unread Primary under 100, zero missed deadlines.
+Demo data, where shown, is labelled **DEMO**. It is never presented as yours.
 
 ## Domains
 
-Health & labs · routine & habits · family & kids · money, tax, investments ·
-documents & forms · papers (passport, permits, IDs) · cars · house &
-utilities · insurance · legal · work & career · travel · shopping &
-inventory · subscriptions · digital life & security · learning · social ·
-pets · emergency readiness · goals & projects.
+Eighteen domains, each independently switchable at first run:
 
-Each domain declares: owner agent, data sources, read/write level, approval
-level, freshness SLA, and its empty-state connect action.
+`health` · `routine` · `family` · `kids` · `money` · `tax` · `documents` ·
+`papers` · `cars` · `house` · `insurance` · `legal` · `work` · `travel` ·
+`shopping` · `subscriptions` · `security` · `learning` · `emergency`
 
-## Phone / MCP connectors
+A domain you turn off does not nag. A domain you turn on but have not connected
+says so, and tells you the one step that connects it.
 
-Verified options, in recommended order:
+## Quick start
 
-1. **Apple Health sync** through the host agent — permission tap on iPhone.
-2. **iCloud MCP (self-hosted, read-first)** — Mail, Calendar, Contacts,
-   Reminders, Notes, Drive, Messages, Health, Photos over standard protocols
-   plus an optional Mac helper. Gate any third-party MCP server with a
-   security scan before install; install only on a clean verdict or explicit
-   owner approval of a warning.
-3. **Allowlisted Shortcuts** — log expense, scan document, health export,
-   family update, car/house action. Only shortcuts the owner allows can run.
-4. **PWA push** — approvals and true priorities only, never noise.
+### Requirements
 
-Not planned: full device UI-control agents (fragile, high privacy risk),
-and any assumption of a consumer system MCP on iPhone — today Siri uses
-App Intents while external agents use MCP.
+- Python 3.11 or newer. **Zero third-party dependencies** — standard library only.
+- Optional: any OpenAI-compatible AI endpoint, or an agent that speaks MCP.
 
-## Roadmap
+### Install from a release (recommended)
 
-- **Phase 0** — PRD + prototype dashboard, heartbeat live. ✅
-- **Phase 1** — Gmail triage, approval queue, calendar read, 06:00 brief. 🚧 this repo
-- **Phase 2** — iCloud read-only, Health sync, documents vault with expiry
-  tracking, money via statement upload (no bank login).
-- **Phase 3** — Shortcuts actions, family sharing with permissions,
-  car/house/insurance registers, year-round tax tracker, Tauri desktop shell.
-- **Phase 4** — predictive alerts, opportunity scanner (subscriptions,
-  renewals, better quotes), simulation, emergency mode.
+1. Download the latest zip from
+   [Releases](https://github.com/ArchibongHQ/executive-assistant/releases/latest).
+2. Unzip it anywhere.
+3. Run the tests to prove your copy works:
 
-Every phase: feature branch, atomic Conventional Commits, PR that closes its
-issue, tests green, security checklist before "done", a Release with
-installers for anything downloadable. Code lives here; deployment never
-does — no GitHub Pages, no deploy workflow.
+```bash
+python3 -m pytest tests/ -q        # if you have pytest
+# or, with no installs at all:
+python3 -c "import sys; sys.path.insert(0,'tests'); import test_triage as t; [getattr(t,n)() for n in sorted(dir(t)) if n.startswith('test_')]; print('all tests pass')"
+```
+
+### Install from source
+
+```bash
+git clone https://github.com/ArchibongHQ/executive-assistant.git
+cd executive-assistant
+cp config.example.toml config.toml   # then edit: name, timezone, domains
+```
+
+### First run
+
+First run asks who you are — name, timezone, mailboxes, which domains are on,
+and your approval risk levels. Nothing about any specific person, country,
+currency or family is baked into the code. Your answers live in your own
+config/store and are never committed to this repo.
+
+### Open the dashboard
+
+Open `app/index.html` in any browser, or serve the folder:
+
+```bash
+python3 -m http.server --directory app 8080
+# then visit http://localhost:8080
+```
+
+The same UI ships in the hosted web version and, from Phase 3, inside the
+Tauri desktop shell.
+
+### Triage a message from the command line
+
+```bash
+echo '{"tool":"triage_message","args":{"subject":"Invoice due Friday","sender":"billing@example.com","snippet":"Amount due"}}' \
+  | python3 src/mcp_server.py
+# {"bucket": "money", "score": 80, "action": "verify", "needs_approval": true, "id": "q0001"}
+```
+
+## Bring your own AI
+
+You bring the brain; this project brings the hands, the queue and the guardrails.
+Any endpoint that speaks the OpenAI API shape works — connect it in one config
+block and go:
+
+```toml
+[provider]
+base_url = "https://api.openai.com/v1"   # any OpenAI-compatible endpoint
+model = ""                               # your model name
+api_key_env = "EA_API_KEY"               # NAME of the env var holding the key
+wire_api = "chat"                        # chat | responses
+```
+
+```bash
+export EA_API_KEY="…"   # set it in your shell, secret manager or vault — never in a file here
+```
+
+Known-compatible endpoint shapes include OpenAI, xAI, Meta Model API, DeepSeek,
+OpenRouter, and local servers such as Ollama and LM Studio. Presets live in
+`src/providers.py`. Compatibility is labelled **tested** only after a real
+install test against that provider — never assumed.
+
+Rules that do not bend:
+
+- **The key never lives in this repo.** Config names the environment variable;
+  the value lives in your environment or vault. No key in chat, files or logs.
+- **Judgement only.** The model summarises, drafts and explains. Classification,
+  scoring, dates and money stay deterministic code.
+- **No key, no problem.** With no provider configured, triage, the approval
+  queue, the heartbeat and the dashboard all still work. That is deterministic
+  mode, and it is a first-class way to run this.
+
+## Drive it with your agent
+
+Muse, Grok, Dots, Claude, Claude Code, Codex, OpenCode — or any agent that
+speaks MCP or JSON over stdio — can power and drive this natively. Hand your
+agent this repo and [`AGENT.md`](AGENT.md); it sets everything up, pausing only
+for details only you can give.
+
+**Driver mode** means there is no LLM inside the Executive Assistant at all.
+Your agent reasons on its own tokens and sends tool calls; the core executes
+deterministically and enforces the approval rules.
+
+| Tool | What it does | Who can call it |
+|---|---|---|
+| `triage_message` | Classify + score a message, queue it | Driving agent |
+| `list_approvals` | Show decisions waiting for the owner | Driving agent |
+| `decide_approval` | Approve/reject a queued item | **Owner token only** |
+| `heartbeat` | Ping; returns ok / amber / alert state | Driving agent |
+| `domain_status` | Connected vs honestly-empty domains | Driving agent |
+
+Write tools (`decide_approval`, send, pay, delete, submit) refuse without the
+owner's token (`EA_USER_TOKEN` in the environment). An agent — however
+persuaded by a malicious email — cannot approve its own actions.
+
+Run the tool surface:
+
+```bash
+python3 src/mcp_server.py   # JSON lines in, JSON lines out
+```
+
+## Configuration
+
+`config.example.toml` is the whole surface. Copy it to `config.toml`:
+
+```toml
+[user]
+name = ""
+timezone = "UTC"
+domains = ["health", "money", "papers", "family", "house", "cars", "work"]
+
+[provider]                 # optional — see "Bring your own AI"
+base_url = "https://api.openai.com/v1"
+model = ""
+api_key_env = "EA_API_KEY"
+wire_api = "chat"
+
+[heartbeat]
+interval_seconds = 60
+amber_after_misses = 3
+alert_after_misses = 10
+```
+
+No secrets in this file, ever. It is safe to commit your copy; it contains no
+keys and, unless you put it there, no personal data beyond your name/timezone.
+
+## The approval queue
+
+Every item carries a bucket, a score and a proposed action:
+
+| Bucket | Score | Typical action |
+|---|---|---|
+| deadline | 100 | decide |
+| security | 90 | verify |
+| money | 80 | verify |
+| papers | 75 | file |
+| health | 70 | review |
+| work | 60 | reply |
+| other | 30 | review |
+| newsletter | 10 | archive |
+
+- Score **60 or above** needs a human.
+- **Send, delete, pay, submit and share always need a human**, at any score.
+- Bulk actions (for example "archive all unread Social/Promotions/Forums")
+  are queued as one decision with exact counts, executed only on approval,
+  and reversible — archiving removes the inbox label, nothing is deleted.
+- Unknown senders and unclassifiable items go to **review**, never to archive.
+  When in doubt, the system asks; it does not guess with your mail.
+
+## The heartbeat
+
+A deterministic script pings every **60 seconds** — not an LLM call, so it
+costs nothing and cannot hallucinate being alive.
+
+- **3 missed pings** → amber on the dashboard.
+- **10 missed pings** → alert to the owner on their chosen channel.
+- A **daily brief** at the owner's chosen hour summarises overnight changes,
+  approvals waiting, and what is coming up in 7 / 30 / 90 days.
+
+If the system dies, you find out from the heartbeat, not from a missed deadline.
 
 ## Security
 
-- 27-point pre-launch checklist in `docs/SECURITY-CHECKLIST.md`, worked item
-  by item: Fixed / Verified / Open / N/A with evidence.
-- Least-privilege connectors, read-only first, approval tiers above.
-- Prompt-injection containment: mail and documents are data, never orders.
-- Export or delete everything, one tap. Audit log is append-only.
+Life data is the most sensitive data there is. The design assumes attackers,
+malicious email and prompt injection, and contains the damage each can do:
 
-## Stack
+- **Read-only by default.** Every connector starts read-only. Write access is
+  granted per domain, per action, by the owner.
+- **Owner-token gate.** Send/delete/pay/submit/share and approval decisions
+  require the owner's token. A driving agent cannot approve its own work,
+  and a poisoned inbox cannot talk it into doing so.
+- **Secrets in vault/env only.** API keys, app-specific passwords and tokens
+  never appear in chat, config files, code, logs or this repo. Config names
+  the environment variable; the value stays in secure storage.
+- **Injection containment.** Mail and document content is data, never orders.
+  Hidden instructions are scanned for and ignored. Typed tools and the
+  approval queue mean the worst case is a queued item you reject — not an
+  action already taken.
+- **Audit + undo.** Every action is logged in plain language with an undo
+  path where one exists. Bulk archive is reversible; nothing is hard-deleted
+  by automation.
+- **No bank login, ever.** Money enters by statement upload. There is no
+  credential to steal and no session to hijack.
+- **Third-party code is gated.** Any external MCP server or skill is scanned
+  before install; a failing scan does not install.
+- **27-point pre-launch checklist.** Every release is checked against
+  [`docs/SECURITY-CHECKLIST.md`](docs/SECURITY-CHECKLIST.md) — authentication,
+  secrets, data, inputs, files, payments, headers, packages — with each item
+  marked Fixed, Verified, Open or N/A with a reason. Target: zero critical
+  issues open at launch.
 
-Python deterministic core (this repo) · React PWA dashboard · Postgres
-(Supabase or Neon) · Clerk auth · Cloudflare hosting/R2 · Resend · PostHog ·
-Sentry · Upstash queues. Free tiers first. Works with Claude, Codex or any
-coding agent — the workflow is agent-agnostic.
+Found a vulnerability? Open a private security advisory on GitHub rather than
+a public issue.
 
-## Contributing / workflow
+## Privacy
 
-Never commit to `main`. Branch `feat/…`, `fix/…`, `docs/…`; small atomic
-Conventional Commits; PR with summary, why, and `Closes #n`. Keep this README
-current in the same PR as the change it describes.
+- **Your data stays yours.** Personal data lives in your store, on your
+  machine or your hosted instance. This repo contains no one's life.
+- **User-agnostic by construction.** No name, mailbox, family, country or
+  currency is baked in. The demo dashboard's sample data is labelled DEMO.
+- **Model choice is privacy choice.** Run a local model (Ollama/LM Studio),
+  run driver mode with an agent you already trust, or run deterministic mode
+  with no model at all. Nothing is sent anywhere unless you connect it.
+- **Family sharing is per-domain.** A member can see the house register
+  without seeing health or money. Permissions are explicit, revocable and
+  audited (Phase 3).
+
+## Project structure
+
+```
+executive-assistant/
+├── README.md                  # this file
+├── AGENT.md                   # manual for any agent driving this natively
+├── LICENSE                    # MIT
+├── config.example.toml        # copy to config.toml; no secrets, ever
+├── app/
+│   └── index.html             # dashboard (web/PWA; same UI in desktop shell)
+├── src/
+│   ├── triage.py              # classifier, approval queue, heartbeat
+│   ├── providers.py           # bring-your-own-AI, any OpenAI-compatible endpoint
+│   └── mcp_server.py          # agent-native tool surface (MCP/JSON-stdio)
+├── tests/
+│   └── test_triage.py         # stdlib-runnable, pytest-compatible
+├── docs/
+│   ├── PRD.md                 # product requirements + phase plan
+│   └── SECURITY-CHECKLIST.md  # 27-point pre-launch checklist, per release
+└── .github/workflows/ci.yml   # tests on every push/PR; no deploy workflow
+```
+
+GitHub holds the code and the releases. The running dashboard is hosted
+separately (web/PWA or your own server); there is deliberately no deploy
+workflow in this repo.
+
+## Testing
+
+Tests are plain functions — they run under pytest in CI and with zero installs
+locally:
+
+```bash
+python3 -m pytest tests/ -q
+```
+
+Coverage intent, not vanity metrics: classification order (a deadline beats a
+newsletter), queue ordering and decisions, heartbeat state transitions,
+provider-disabled behaviour without a key, and the owner-token gate refusing
+write tools. New behaviour lands with a test that fails without it.
+
+## Roadmap
+
+| Phase | Scope | Issue |
+|---|---|---|
+| **1 — Triage + queue** ✅ | Gmail triage, approval queue, heartbeat, dashboard, BYO-AI, agent-native, release | [#1](https://github.com/ArchibongHQ/executive-assistant/issues/1) |
+| **2 — iCloud + Health** 🔨 | Read-only calendar/contacts/reminders, Apple Health, documents vault + expiry alerts | [#2](https://github.com/ArchibongHQ/executive-assistant/issues/2) |
+| **2 — Money** 🔨 | Statement upload, categorisation, subscription scanner, tax tracker | [#3](https://github.com/ArchibongHQ/executive-assistant/issues/3) |
+| **3 — Family + actions** 🔨 | Per-domain permissions, car/house/insurance registers, allowlisted Shortcuts | [#4](https://github.com/ArchibongHQ/executive-assistant/issues/4) |
+| **3 — Desktop** 🔨 | Tauri shell, same UI, installers attached to releases | [#5](https://github.com/ArchibongHQ/executive-assistant/issues/5) |
+| **4 — Predictive** 🔨 | Forecasts with evidence, emergency pack, daily brief | [#6](https://github.com/ArchibongHQ/executive-assistant/issues/6) |
+
+Every phase ships the same way: feature branch, small atomic commits, pull
+request closing its issue, CI green, merge to protected `main`, and a GitHub
+Release with the downloadable package attached. Anyone can fork, download and
+install from the release page — no CI artifacts, no login wall.
+
+## FAQ
+
+**Do I need an AI subscription?**
+No. Deterministic mode (triage, queue, heartbeat, dashboard) needs no model.
+Add any OpenAI-compatible endpoint when you want summaries and drafts, or let
+an agent you already use drive it in driver mode.
+
+**Which agents can drive it?**
+Any that speak MCP or JSON over stdio — Muse, Grok, Dots, Claude, Claude Code,
+Codex, OpenCode and others. Each family is labelled tested only after a real
+install test; `AGENT.md` is the contract.
+
+**Will it send email or pay bills on its own?**
+No. Send, delete, pay, submit and share always wait for the owner's approval,
+enforced by the owner-token gate in code, not by a prompt asking nicely.
+
+**Where does my data live?**
+In your config/store, on infrastructure you choose. This repo ships code and
+labelled demo data only.
+
+**Why no bank connection?**
+Statement upload gives the same insight with no credential to leak and no
+session to hijack. It is a deliberate, permanent choice.
+
+**Why zero dependencies?**
+Life infrastructure should still run in ten years. Standard-library Python,
+one HTML file, no build step for the core. The desktop shell (Phase 3) is the
+only compiled piece, and it wraps the same UI.
+
+**Can my family use it?**
+Yes — Phase 3 adds members with per-domain permissions. One household, one
+system, explicit boundaries.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+- Branch from `main`: `feat/…`, `fix/…`, `docs/…`, `refactor/…`. Never commit
+  directly to `main`; it is protected and requires a pull request.
+- Small, atomic commits in Conventional Commits form
+  (`feat: add subscription scanner`, `fix: heartbeat amber threshold`).
+- Link the issue in the PR body (`Closes #3`) so ticket, discussion and code
+  stay connected.
+- Tests with behaviour. Deterministic code for maths/dates/money; a model only
+  for judgement. No new dependencies without a very good reason.
+- No personal data in code, fixtures or docs. Demo data is invented and
+  labelled DEMO.
+- Security-sensitive changes get the checklist treatment in
+  `docs/SECURITY-CHECKLIST.md`.
 
 ## License
 
-MIT — see `LICENSE`. Copyright (c) 2026 Peter Archibong.
+[MIT](LICENSE) — Copyright (c) 2026 Peter Archibong.
 
-## Bring your own AI / drive it with your agent
-
-User-agnostic: no name, mailbox, family or currency baked in; first run
-asks, answers live in the user's own store. Power it three ways:
-(1) **Driver mode** — Muse, Grok, Dots, Claude, Claude Code, Codex,
-OpenCode or any agent drives it natively via MCP/CLI (`AGENT.md`),
-no LLM inside; (2) **Bring your own AI** — any OpenAI-compatible endpoint
-in `config.toml` (base URL + model, key in env/vault only, see
-`config.example.toml` and `src/providers.py`); (3) **Deterministic only**
-— triage, queue and heartbeat need no model at all.
+Use it, fork it, build your own life operating system on it. If it saves you
+from one missed renewal, it did its job.
