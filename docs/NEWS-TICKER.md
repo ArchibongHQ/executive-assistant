@@ -61,3 +61,16 @@ publisher; the ticker shows title/source/time only, never full article text.
   distinctly, click opens the publisher link.
 - Refresh on `refresh_minutes`; cache last good payload so a network blip
   shows slightly old headlines with their timestamps, not a blank strip.
+
+## Community sources (v0.4.3)
+
+- Hacker News top stories, Product Hunt trending and Reddit trending
+  topics join the Nigeria and global news feeds.
+- Every rolling headline is a clickable link to its original source.
+  Pause on hover keeps links easy to tap.
+- Reddit default communities: technology, world news, Nigeria, business
+  and startups, editable in ticker settings. Honest note: r/Nigeria and
+  r/business returned no posts at last check, so those slots stay empty
+  until posts arrive. Nothing is faked to fill them.
+- Product Hunt shows rank order. The public feed carries no vote counts,
+  so no vote number is shown or invented.
