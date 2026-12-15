@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.4, 15 December 2026
+
+- README rebuilt to master README template standard: status table, screenshots, workflow, architecture, standard procedure, agent skill and MCP, principles, repository map, development commands, core concepts, release builds, legal and full licence.
+- Real screenshots of the reference dashboard, desktop and phone, demo data labelled, in docs/screenshots/.
+
 All notable changes to Executive Assistant are recorded here.
 The format follows Keep a Changelog. Versions follow semantic versioning.
 
