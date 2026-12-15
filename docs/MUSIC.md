@@ -7,7 +7,7 @@ playback: "play this playlist at 07:00 on weekdays, ramp volume
 Module: `src/music.py` (stdlib only). Parsing, registry and scheduling
 never touch the network; thin fetch wrappers are the only network
 surface. Tokens are read from environment variables **named in config**
-— token values never live in config files, code, or the repo.
+token values never live in config files, code, or the repo.
 
 ## Connect Spotify
 
@@ -39,7 +39,7 @@ Endpoints used (Web API): `/me/playlists`,
   cannot power on a sleeping speaker or phone app that is fully closed.
 - Access tokens expire after 1 hour; the host must refresh them.
 - Development-mode apps are limited to allowlisted users until Spotify
-  grants extended quota — fine for personal use, a step to plan for
+  grants extended quota, fine for personal use, a step to plan for
   if other people will connect their own accounts.
 
 ## Connect Apple Music
@@ -62,7 +62,7 @@ Endpoints used: `/me/library/playlists`,
 
 ### Apple Music honest limits
 
-- **Paid developer token is mandatory** — budget for the Apple
+- **Paid developer token is mandatory**, budget for the Apple
   Developer Program before promising this connection.
 - **No server-side remote playback control** equivalent to Spotify
   Connect: playback happens inside MusicKit JS / a native app session
@@ -73,7 +73,7 @@ Endpoints used: `/me/library/playlists`,
 - User tokens can be revoked by the user at any time; handle
   re-authorisation as a normal reconnect flow.
 - Library playlist track counts come from the relationships payload;
-  very large playlists need pagination (`next` links) — not yet wired.
+  very large playlists need pagination (`next` links): not yet wired.
 
 ## Unified registry
 
@@ -90,12 +90,12 @@ playlists by registry key, so a schedule survives provider re-syncs.
 volume start/end percent, ramp minutes (linear, `volume_at()`),
 optional fade-out and duration, shuffle, enabled flag.
 
-- `next_run(now)` — next start strictly after `now`, weekday-aware.
-- `find_conflicts(schedules, horizon_days, now)` — overlapping windows
+- `next_run(now)`: next start strictly after `now`, weekday-aware.
+- `find_conflicts(schedules, horizon_days, now)`, overlapping windows
   on the same device (empty device conflicts with the default).
   Schedules without a duration are assumed to run up to 4 hours for
   conflict purposes; that assumption is stated here, not hidden.
-- `upcoming(schedules, now)` — soonest-first list for a dashboard.
+- `upcoming(schedules, now)`: soonest-first list for a dashboard.
 - Schedules serialise with `to_dict()` / `from_dict()` for storage.
 
 ### Presets (generic, user picks time + playlist)

@@ -1,31 +1,31 @@
-# Phase 4 — Predictive alerts, emergency mode, daily brief (Issue #6)
+# Phase 4: Predictive alerts, emergency mode, daily brief (Issue #6)
 
 Deterministic first, like the rest of the core. No model, no new
 dependencies, no invented data. A forecast that cannot show its evidence
 does not ship.
 
 ## src/predictive.py
-- `forecast_deadlines(events)` — next occurrence per recurring item from
+- `forecast_deadlines(events)`: next occurrence per recurring item from
   the median interval of recorded dates. Needs 2+ occurrences.
-- `cashflow_projection(monthly, months_ahead, starting_balance)` —
+- `cashflow_projection(monthly, months_ahead, starting_balance)`
   least-squares trend on monthly net (income − expenses) from statement
   summaries. Needs 3+ months. Currency is whatever the user records;
   none is assumed.
-- `health_trend_flags(series)` — recent-half vs earlier-half averages,
+- `health_trend_flags(series)`: recent-half vs earlier-half averages,
   flags moves past a threshold. A prompt to look, never a diagnosis.
   Needs 4+ points per metric.
-- `OpportunityScanner` protocol + `RenewalScanner` — plug-in scanners read
+- `OpportunityScanner` protocol + `RenewalScanner`: plug-in scanners read
   only the user's own records (renewals/subscriptions in a window) and
   return evidence-carrying opportunities. No scanner may invent a price,
   quote or saving.
-- Every `Prediction` carries `evidence`, `confidence` (0–1, from evidence
-  quantity/consistency) and the label "Not advice — a forecast from your
+- Every `Prediction` carries `evidence`, `confidence` (0-1, from evidence
+  quantity/consistency) and the label "Not advice, a forecast from your
   own recorded data." Thin data returns `insufficient_data` naming what
   is needed, instead of a guess.
 
 ## src/emergency.py
 One-tap emergency pack: contacts, documents index, medical summary fields
-(blood type, allergies, conditions, medications, doctor, insurance — all
+(blood type, allergies, conditions, medications, doctor, insurance, all
 owner-supplied). `summary_view()` is dashboard-safe (counts + gaps only).
 `export_bundle()` is owner-token gated (`EA_OWNER_TOKEN`, constant-time
 compare; share is a high-risk action) and returns a manifest with a

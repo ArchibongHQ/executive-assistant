@@ -1,7 +1,7 @@
 # Voice Assistant for Notifications
 
-Spoken announcements for the things that matter — approvals, deadlines,
-health, money, headlines — under the owner's control: opt-in, per-category,
+Spoken announcements for the things that matter, approvals, deadlines,
+health, money, headlines, under the owner's control: opt-in, per-category,
 with quiet hours. Nothing speaks until the owner turns it on.
 
 ## Plan
@@ -12,11 +12,11 @@ with quiet hours. Nothing speaks until the owner turns it on.
 | 2. Dashboard wiring | Settings panel + `speechSynthesis` playback in the web dashboard; queue fed by approval/deadline/news events; "test voice" button; mute-all control. | Next |
 | 3. Desktop shell | System TTS (`say` / `espeak-ng` / SAPI) via the Tauri shell, executed with `shell=False` from the argv this module builds. | Planned |
 | 4. Cloud/local neural TTS | Optional OpenAI-compatible `/audio/speech` endpoint (hosted or local, e.g. a self-hosted engine) for natural voices; audio cached, never re-fetched for repeats. | Planned |
-| 5. Voice input | Push-to-talk commands ("approve", "snooze", "read headlines") routed through the same approval queue — voice can request, never bypass, an approval. | Planned, gated on owner approval |
+| 5. Voice input | Push-to-talk commands ("approve", "snooze", "read headlines") routed through the same approval queue, voice can request, never bypass, an approval. | Planned, gated on owner approval |
 
 Design rules carried through every phase: deterministic queueing (no model
 decides what speaks), read-only by default, every spoken item also exists as
-text in the dashboard, and urgent means urgent — only URGENT items in the
+text in the dashboard, and urgent means urgent, only URGENT items in the
 approval/deadline/system categories may break quiet hours.
 
 ## Usage
@@ -56,14 +56,14 @@ for item in queue.drain():        # priority order, deduped, quiet-hours aware
 | `enabled` | `False` | Master switch. Off = queue suppresses everything. |
 | `backend` | `"browser"` | `browser` (Web Speech), `system` (OS TTS), `openai_tts` (any OpenAI-compatible endpoint). |
 | `voice` | `""` | Engine voice name; validated, shell-unsafe characters rejected. |
-| `rate` | `175` | Words per minute, clamped 80–400. |
-| `volume` / `pitch` | `1.0` / `1.0` | Clamped 0–1 / 0.5–2. |
+| `rate` | `175` | Words per minute, clamped 80-400. |
+| `volume` / `pitch` | `1.0` / `1.0` | Clamped 0-1 / 0.5-2. |
 | `language` | `"en"` | Fixed allowlist incl. `en-NG`, `yo`, `ig`, `ha`. |
 | `categories` | all | Subset of `approval, deadline, health, money, news, system, general`. |
 | `quiet_hours` | `None` | `("HH:MM", "HH:MM")` local; non-urgent items defer to window end, never drop. |
 | `tts_base_url` | OpenAI | Must be https, or localhost for a local engine. |
 | `tts_model` | `tts-1` | Passed through to the endpoint. |
-| `tts_api_key_env` | `OPENAI_API_KEY` | Environment variable **name** only — the key is never stored in settings, payloads, or logs. |
+| `tts_api_key_env` | `OPENAI_API_KEY` | Environment variable **name** only, the key is never stored in settings, payloads, or logs. |
 
 ### Queue behaviour
 
@@ -83,7 +83,7 @@ System commands are **argv lists**, never shell strings. Announcement text is
 a single argv element (`say`, `espeak-ng`) or stdin (Windows SAPI), so quotes,
 semicolons or `$(...)` in a headline cannot become commands. Callers must
 execute with `shell=False`. This module itself executes nothing and makes no
-network calls — it only builds payloads, which keeps it fully testable
+network calls, it only builds payloads, which keeps it fully testable
 offline.
 
 ## Privacy
@@ -93,7 +93,7 @@ offline.
 - **Cloud TTS is explicit.** Choosing `openai_tts` sends announcement text
   (which may include approval titles or money summaries) to the configured
   endpoint. The settings UI must say so in plain language before enabling,
-  and per-category opt-outs apply — e.g. keep `money` and `health` local
+  and per-category opt-outs apply, e.g. keep `money` and `health` local
   while `news` uses a cloud voice.
 - **No keys in config.** Only the env var name is stored; the key is read at
   call time by the executor and never logged.
@@ -112,7 +112,7 @@ offline.
   `voice_status()`; settings via existing settings store (`to_dict` /
   `from_dict` round-trip).
 - Dashboard: play `browser_payload` via `speechSynthesis`; respect
-  `prefers-reduced-motion` neighbours — voice is opt-in, so no autoplay
+  `prefers-reduced-motion` neighbours, voice is opt-in, so no autoplay
   surprises; browsers require a user gesture before first speech, so arm
   playback from the settings toggle.
 - Heartbeat/brief integration: morning brief can enqueue one `news` and one

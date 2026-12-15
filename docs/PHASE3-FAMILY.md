@@ -1,11 +1,11 @@
-# Phase 3 — Shortcuts actions, family sharing, registers (Issue #4)
+# Phase 3: Shortcuts actions, family sharing, registers (Issue #4)
 
 Deterministic, stdlib-only, user-agnostic. No member, car, house or policy
 is baked in; everything is created by the owner at runtime and stored in
-the user's own Life Graph DB. This slice decides and records — it never
+the user's own Life Graph DB. This slice decides and records, it never
 executes a phone action, sends a message, or shares anything by itself.
 
-## Family sharing — `src/family.py`
+## Family sharing: `src/family.py`
 - Roles: `owner` (exactly one, cannot be demoted or revoked), `admin`,
   `member`, `viewer`.
 - Per-domain permission matrix over the README domains, levels
@@ -22,7 +22,7 @@ executes a phone action, sends a message, or shares anything by itself.
   approval queue (`share` is always-approve) and the owner token, exactly
   like `decide_approval` in `src/mcp_server.py`.
 
-## Registers — `src/registers.py`
+## Registers: `src/registers.py`
 - `Car`: service, insurance and registration due dates.
 - `HouseItem`: maintenance, warranty, utility; `interval_days > 0` makes
   it recurring and rolls the due date forward to the next occurrence.
@@ -31,12 +31,12 @@ executes a phone action, sends a message, or shares anything by itself.
   three into one soonest-first alert list; overdue always included,
   unknown dates skipped (never invented), urgency 100/90/75/50 aligned
   with triage scores. `member_id` filters to that member's items plus
-  unassigned ones — pair it with `Household.can()` before showing a domain.
+  unassigned ones, pair it with `Household.can()` before showing a domain.
 
-## Shortcuts — `src/shortcuts.py`
+## Shortcuts: `src/shortcuts.py`
 - Allowlist only. Unknown shortcut name = `refused`, always.
 - Each entry: name, description, risk tier (`low|medium|high`),
-  `approval_required`. High risk forces approval on — it cannot be
+  `approval_required`. High risk forces approval on, it cannot be
   configured away.
 - `request(name, args, approved=False)` returns a decision
   (`refused | needs_approval | cleared`) for the phone bridge; it never
@@ -50,7 +50,7 @@ executes a phone action, sends a message, or shares anything by itself.
 
 ## Wiring still to do (integration, not this slice)
 - MCP tools: `family_matrix`, `invite_member`, `set_permission`,
-  `coming_up`, `shortcut_request` — writes behind `EA_USER_TOKEN`,
+  `coming_up`, `shortcut_request`: writes behind `EA_USER_TOKEN`,
   sharing/shortcut approvals queued as triage items.
 - Persistence: members, registers, allowlist and audit in the Life Graph
   DB; invite delivery (email/Telegram) is a send action = approval first.
@@ -61,4 +61,4 @@ executes a phone action, sends a message, or shares anything by itself.
 
 ## Tests
 `tests/test_family.py`, `tests/test_registers.py`, `tests/test_shortcuts.py`
-— 12 tests, plain functions, run under pytest or directly.
+12 tests, plain functions, run under pytest or directly.

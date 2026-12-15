@@ -5,9 +5,9 @@
 **Executive Assistant is an agentic workflow with a web dashboard to help busy professionals keep health, money, family, documents and daily admin in one place with an approval queue that asks a human only where a human should decide.**
 
 **An agentic workflow with a dashboard face.** It automates the admin of a whole
-life — health, routine, family, kids, money, tax, documents, papers, cars, house,
+life, health, routine, family, kids, money, tax, documents, papers, cars, house,
 insurance, legal, work, travel, shopping, subscriptions, security, learning and
-emergency readiness — and asks a human only where a human should decide.
+emergency readiness, and asks a human only where a human should decide.
 
 [![CI](https://github.com/ArchibongHQ/executive-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/ArchibongHQ/executive-assistant/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/ArchibongHQ/executive-assistant)](https://github.com/ArchibongHQ/executive-assistant/releases/latest)
@@ -74,7 +74,7 @@ opposite approach:
 3. **Empty is honest.** A domain with no data connected says "not connected".
    It never invents family members, lab results, balances or deadlines.
 4. **You own it.** User-agnostic, open source, zero dependencies, your data in
-   your store, your choice of AI — or no AI at all.
+   your store, your choice of AI, or no AI at all.
 
 ## What it does
 
@@ -87,7 +87,7 @@ opposite approach:
 | **Bring your own AI** | Any OpenAI-compatible endpoint; key in env/vault only | ✅ Phase 1 |
 | **Agent-native** | MCP/CLI tool surface + `AGENT.md`; any agent drives it | ✅ Phase 1 |
 | **iCloud + Health** | Read-only calendar/contacts/reminders, Apple Health summaries, documents vault with expiry alerts | 🔨 Phase 2 |
-| **Money** | Statement-upload parsing, categorisation, subscription scanner, tax tracker — no bank login, ever | 🔨 Phase 2 |
+| **Money** | Statement-upload parsing, categorisation, subscription scanner, tax tracker, no bank login, ever | 🔨 Phase 2 |
 | **Family + registers** | Per-domain permissions, cars/house/insurance registers, allowlisted Shortcuts | 🔨 Phase 3 |
 | **Desktop shell** | Tauri app, same UI, local files and offline docs, installers per OS | 🔨 Phase 3 |
 | **Predictive + emergency** | Deadline/cash-flow/health forecasts with evidence, one-tap emergency pack, 06:00 daily brief | 🔨 Phase 4 |
@@ -124,30 +124,30 @@ Three rules keep it trustworthy:
 
 | Form | Verdict |
 |---|---|
-| Web app only | No — a board with no agent behind it goes stale in a day |
-| Desktop app only | Later — locks you to one machine |
-| **Agentic workflow + web dashboard (PWA)** | **This** — agents run around the clock, your phone installs the dashboard |
-| Desktop shell (Tauri, same UI) | Phase 3 — local files, cars, house, offline documents |
+| Web app only | No, a board with no agent behind it goes stale in a day |
+| Desktop app only | Later, locks you to one machine |
+| **Agentic workflow + web dashboard (PWA)** | **This**, agents run around the clock, your phone installs the dashboard |
+| Desktop shell (Tauri, same UI) | Phase 3, local files, cars, house, offline documents |
 | Native phone app | Only if platform health/intent limits ever bite |
 
 ## The dashboard
 
 The dashboard is an operations screen, not a marketing page. Motion serves
 reading: rolling numbers, a 40 ms stagger on cards, button press scale,
-200–300 ms ease-out transitions, a flash when a value changes, and a gentler
+200-300 ms ease-out transitions, a flash when a value changes, and a gentler
 reduced-motion mode. No scroll-linked animation inside ops screens.
 
 Top to bottom:
 
-1. **Greeting + date + heartbeat** — alive, and provably so, every 60 seconds.
-2. **Ask anything** — one bar for "what expires this month?", "what did you do
+1. **Greeting + date + heartbeat**: alive, and provably so, every 60 seconds.
+2. **Ask anything**: one bar for "what expires this month?", "what did you do
    overnight?", "draft a reply to the landlord".
-3. **Metric cards** — unread that matters, approvals waiting, deadlines in
+3. **Metric cards**: unread that matters, approvals waiting, deadlines in
    30 days, money in/out, health summary, documents expiring.
-4. **Approval queue first** — the decisions only you can make, ranked.
-5. **What your AI did** — the audit log in plain language, with undo.
-6. **Coming up** — a 90-day timeline of renewals, deadlines and events.
-7. **Domain panels** — health, money, family, house, cars… each honest about
+4. **Approval queue first**: the decisions only you can make, ranked.
+5. **What your AI did**: the audit log in plain language, with undo.
+6. **Coming up**: a 90-day timeline of renewals, deadlines and events.
+7. **Domain panels**: health, money, family, house, cars… each honest about
    whether it is connected.
 
 Demo data, where shown, is labelled **DEMO**. It is never presented as yours.
@@ -167,7 +167,7 @@ says so, and tells you the one step that connects it.
 
 ### Requirements
 
-- Python 3.11 or newer. **Zero third-party dependencies** — standard library only.
+- Python 3.11 or newer. **Zero third-party dependencies**: standard library only.
 - Optional: any OpenAI-compatible AI endpoint, or an agent that speaks MCP.
 
 ### Install from a release (recommended)
@@ -193,7 +193,7 @@ cp config.example.toml config.toml   # then edit: name, timezone, domains
 
 ### First run
 
-First run asks who you are — name, timezone, mailboxes, which domains are on,
+First run asks who you are, name, timezone, mailboxes, which domains are on,
 and your approval risk levels. Nothing about any specific person, country,
 currency or family is baked into the code. Your answers live in your own
 config/store and are never committed to this repo.
@@ -221,7 +221,7 @@ echo '{"tool":"triage_message","args":{"subject":"Invoice due Friday","sender":"
 ## Bring your own AI
 
 You bring the brain; this project brings the hands, the queue and the guardrails.
-Any endpoint that speaks the OpenAI API shape works — connect it in one config
+Any endpoint that speaks the OpenAI API shape works, connect it in one config
 block and go:
 
 ```toml
@@ -233,13 +233,13 @@ wire_api = "chat"                        # chat | responses
 ```
 
 ```bash
-export EA_API_KEY="…"   # set it in your shell, secret manager or vault — never in a file here
+export EA_API_KEY="…" # set it in your shell, secret manager or vault, never in a file here
 ```
 
 Known-compatible endpoint shapes include OpenAI, xAI, Meta Model API, DeepSeek,
 OpenRouter, and local servers such as Ollama and LM Studio. Presets live in
 `src/providers.py`. Compatibility is labelled **tested** only after a real
-install test against that provider — never assumed.
+install test against that provider, never assumed.
 
 Rules that do not bend:
 
@@ -253,8 +253,8 @@ Rules that do not bend:
 
 ## Drive it with your agent
 
-Muse, Grok, Dots, Claude, Claude Code, Codex, OpenCode — or any agent that
-speaks MCP or JSON over stdio — can power and drive this natively. Hand your
+Muse, Grok, Dots, Claude, Claude Code, Codex, OpenCode, or any agent that
+speaks MCP or JSON over stdio, can power and drive this natively. Hand your
 agent this repo and [`AGENT.md`](AGENT.md); it sets everything up, pausing only
 for details only you can give.
 
@@ -271,8 +271,8 @@ deterministically and enforces the approval rules.
 | `domain_status` | Connected vs honestly-empty domains | Driving agent |
 
 Write tools (`decide_approval`, send, pay, delete, submit) refuse without the
-owner's token (`EA_USER_TOKEN` in the environment). An agent — however
-persuaded by a malicious email — cannot approve its own actions.
+owner's token (`EA_USER_TOKEN` in the environment). An agent, however
+persuaded by a malicious email, cannot approve its own actions.
 
 Run the tool surface:
 
@@ -290,7 +290,7 @@ name = ""
 timezone = "UTC"
 domains = ["health", "money", "papers", "family", "house", "cars", "work"]
 
-[provider]                 # optional — see "Bring your own AI"
+[provider] # optional, see "Bring your own AI"
 base_url = "https://api.openai.com/v1"
 model = ""
 api_key_env = "EA_API_KEY"
@@ -324,13 +324,13 @@ Every item carries a bucket, a score and a proposed action:
 - **Send, delete, pay, submit and share always need a human**, at any score.
 - Bulk actions (for example "archive all unread Social/Promotions/Forums")
   are queued as one decision with exact counts, executed only on approval,
-  and reversible — archiving removes the inbox label, nothing is deleted.
+  and reversible, archiving removes the inbox label, nothing is deleted.
 - Unknown senders and unclassifiable items go to **review**, never to archive.
   When in doubt, the system asks; it does not guess with your mail.
 
 ## The heartbeat
 
-A deterministic script pings every **60 seconds** — not an LLM call, so it
+A deterministic script pings every **60 seconds**: not an LLM call, so it
 costs nothing and cannot hallucinate being alive.
 
 - **3 missed pings** → amber on the dashboard.
@@ -355,7 +355,7 @@ malicious email and prompt injection, and contains the damage each can do:
   the environment variable; the value stays in secure storage.
 - **Injection containment.** Mail and document content is data, never orders.
   Hidden instructions are scanned for and ignored. Typed tools and the
-  approval queue mean the worst case is a queued item you reject — not an
+  approval queue mean the worst case is a queued item you reject, not an
   action already taken.
 - **Audit + undo.** Every action is logged in plain language with an undo
   path where one exists. Bulk archive is reversible; nothing is hard-deleted
@@ -365,8 +365,8 @@ malicious email and prompt injection, and contains the damage each can do:
 - **Third-party code is gated.** Any external MCP server or skill is scanned
   before install; a failing scan does not install.
 - **27-point pre-launch checklist.** Every release is checked against
-  [`docs/SECURITY-CHECKLIST.md`](docs/SECURITY-CHECKLIST.md) — authentication,
-  secrets, data, inputs, files, payments, headers, packages — with each item
+  [`docs/SECURITY-CHECKLIST.md`](docs/SECURITY-CHECKLIST.md): authentication,
+  secrets, data, inputs, files, payments, headers, packages, with each item
   marked Fixed, Verified, Open or N/A with a reason. Target: zero critical
   issues open at launch.
 
@@ -414,7 +414,7 @@ workflow in this repo.
 
 ## Testing
 
-Tests are plain functions — they run under pytest in CI and with zero installs
+Tests are plain functions, they run under pytest in CI and with zero installs
 locally:
 
 ```bash
@@ -430,17 +430,17 @@ write tools. New behaviour lands with a test that fails without it.
 
 | Phase | Scope | Issue |
 |---|---|---|
-| **1 — Triage + queue** ✅ | Gmail triage, approval queue, heartbeat, dashboard, BYO-AI, agent-native, release | [#1](https://github.com/ArchibongHQ/executive-assistant/issues/1) |
-| **2 — iCloud + Health** 🔨 | Read-only calendar/contacts/reminders, Apple Health, documents vault + expiry alerts | [#2](https://github.com/ArchibongHQ/executive-assistant/issues/2) |
-| **2 — Money** 🔨 | Statement upload, categorisation, subscription scanner, tax tracker | [#3](https://github.com/ArchibongHQ/executive-assistant/issues/3) |
-| **3 — Family + actions** 🔨 | Per-domain permissions, car/house/insurance registers, allowlisted Shortcuts | [#4](https://github.com/ArchibongHQ/executive-assistant/issues/4) |
-| **3 — Desktop** 🔨 | Tauri shell, same UI, installers attached to releases | [#5](https://github.com/ArchibongHQ/executive-assistant/issues/5) |
-| **4 — Predictive** 🔨 | Forecasts with evidence, emergency pack, daily brief | [#6](https://github.com/ArchibongHQ/executive-assistant/issues/6) |
+| **1, Triage + queue** ✅ | Gmail triage, approval queue, heartbeat, dashboard, BYO-AI, agent-native, release | [#1](https://github.com/ArchibongHQ/executive-assistant/issues/1) |
+| **2, iCloud + Health** 🔨 | Read-only calendar/contacts/reminders, Apple Health, documents vault + expiry alerts | [#2](https://github.com/ArchibongHQ/executive-assistant/issues/2) |
+| **2, Money** 🔨 | Statement upload, categorisation, subscription scanner, tax tracker | [#3](https://github.com/ArchibongHQ/executive-assistant/issues/3) |
+| **3, Family + actions** 🔨 | Per-domain permissions, car/house/insurance registers, allowlisted Shortcuts | [#4](https://github.com/ArchibongHQ/executive-assistant/issues/4) |
+| **3, Desktop** 🔨 | Tauri shell, same UI, installers attached to releases | [#5](https://github.com/ArchibongHQ/executive-assistant/issues/5) |
+| **4, Predictive** 🔨 | Forecasts with evidence, emergency pack, daily brief | [#6](https://github.com/ArchibongHQ/executive-assistant/issues/6) |
 
 Every phase ships the same way: feature branch, small atomic commits, pull
 request closing its issue, CI green, merge to protected `main`, and a GitHub
 Release with the downloadable package attached. Anyone can fork, download and
-install from the release page — no CI artifacts, no login wall.
+install from the release page, no CI artifacts, no login wall.
 
 ## FAQ
 
@@ -450,7 +450,7 @@ Add any OpenAI-compatible endpoint when you want summaries and drafts, or let
 an agent you already use drive it in driver mode.
 
 **Which agents can drive it?**
-Any that speak MCP or JSON over stdio — Muse, Grok, Dots, Claude, Claude Code,
+Any that speak MCP or JSON over stdio, Muse, Grok, Dots, Claude, Claude Code,
 Codex, OpenCode and others. Each family is labelled tested only after a real
 install test; `AGENT.md` is the contract.
 
@@ -472,7 +472,7 @@ one HTML file, no build step for the core. The desktop shell (Phase 3) is the
 only compiled piece, and it wraps the same UI.
 
 **Can my family use it?**
-Yes — Phase 3 adds members with per-domain permissions. One household, one
+Yes: Phase 3 adds members with per-domain permissions. One household, one
 system, explicit boundaries.
 
 ## Contributing
@@ -494,7 +494,7 @@ Issues and pull requests are welcome.
 
 ## License
 
-[MIT](LICENSE) — Copyright (c) 2026 Peter Archibong.
+[MIT](LICENSE): Copyright (c) 2026 Peter Archibong.
 
 Use it, fork it, build your own life operating system on it. If it saves you
 from one missed renewal, it did its job.
