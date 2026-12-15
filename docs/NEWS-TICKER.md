@@ -1,4 +1,4 @@
-# News ticker — Nigerian + global headlines
+# News ticker, Nigerian + global headlines
 
 A scrolling headline ticker for the dashboard, fully customisable in settings.
 Deterministic core (`src/news.py`, stdlib only): settings validation, RSS/Atom
@@ -10,24 +10,24 @@ a dead feed is skipped, never fatal. No model, no personal data.
 | Setting | Options | Default |
 |---|---|---|
 | `locations` | nigeria, lagos, abuja, rivers, cross-river, africa, global (multi-select) | nigeria + global |
-| `custom_locations` | free-text place names (paired with custom feeds) | — |
+| `custom_locations` | free-text place names (paired with custom feeds) |, |
 | `news_types` | politics, business, tech, sports, entertainment, health, world, general | general, politics, business |
 | `speed` | slow 30 / normal 60 / fast 120 / very_fast 200 px-per-second | normal |
-| `speed_px_per_sec` | exact override, 5–500 | preset |
+| `speed_px_per_sec` | exact override, 5 to 500 | preset |
 | `pause_on_hover` | true/false | true |
-| `include_keywords` | headline must match at least one (if set) | — |
-| `exclude_keywords` | headline dropped on any match | — |
-| `sources_allow` / `sources_block` | source name lists | — |
-| `max_headlines` | 1–200 | 30 |
-| `refresh_minutes` | 1–1440 | 15 |
+| `include_keywords` | headline must match at least one (if set) |, |
+| `exclude_keywords` | headline dropped on any match |, |
+| `sources_allow` / `sources_block` | source name lists |, |
+| `max_headlines` | 1 to 200 | 30 |
+| `refresh_minutes` | 1 to 1440 | 15 |
 | `language` | e.g. `en`, `en-NG` | en |
 | `breaking_only` | only breaking/urgent/alert headlines | false |
 | `show_source`, `show_time` | display toggles | true |
 | `direction` | left / right scroll | left |
-| `custom_feeds` | your own `{source, url, location, type}` RSS/Atom feeds | — |
+| `custom_feeds` | your own `{source, url, location, type}` RSS/Atom feeds |, |
 
 Invalid settings return a list of plain-language errors from
-`TickerSettings.validate()` — the dashboard shows them, nothing silently breaks.
+`TickerSettings.validate()`, the dashboard shows them, nothing silently breaks.
 
 ## How headlines are chosen
 
@@ -48,7 +48,7 @@ BBC and Al Jazeera public RSS endpoints are long-stable and marked
 Vanguard, Channels TV, Daily Trust, Guardian Nigeria, Nairametrics,
 BusinessDay, Complete Sports, The Tide, CrossRiverWatch, AllAfrica) use their
 conventional `/feed/` endpoints and are marked **`verified: false`** until a
-live check confirms each one — the coordinator should run one fetch pass and
+live check confirms each one, the coordinator should run one fetch pass and
 flip flags with evidence, dropping any that 404. Headlines link to the
 publisher; the ticker shows title/source/time only, never full article text.
 

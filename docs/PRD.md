@@ -1,5 +1,5 @@
-# Executive Assistant — Personal Life Operating System
-## Implementation Plan / PRD v0.1 — 14 Dec 2026 (WAT)
+# Executive Assistant, Personal Life Operating System
+## Implementation Plan / PRD v0.1, 14 Dec 2026 (WAT)
 Owner: Peter Archibong (ArchibongHQ)
 
 ## 1. Decision: what this will be
@@ -17,7 +17,7 @@ Owner: Peter Archibong (ArchibongHQ)
 Plain version: the dashboard does not automate your life. The agents behind it do.
 The dashboard shows what they did, what needs your yes, and what is coming.
 
-## 2. Reference UI — copy, then improve
+## 2. Reference UI, copy, then improve
 
 Copied from your screenshot: left icon rail with badges, greeting + overnight
 summary, Ask-anything command bar, 6 metric cards, Today's to-dos, What your AI
@@ -32,21 +32,21 @@ Improvements over the screenshot:
    last sync time, and source. No silent stale data.
 4. **Heartbeat.** Per-minute ping (see §7), visible pulse, last-ping clock, missed-ping alert.
 5. **Operate-mode motion.** Rolling numbers, 40ms list stagger, button press scale 0.96,
-   200–300ms ease-out, value-change flash. No scroll-linked animation inside the
+   200 to 300ms ease-out, value-change flash. No scroll-linked animation inside the
    dashboard (your standing rule); Smooth-Scroll Operator is for landing pages, not ops screens.
 6. **Dark mode, density toggle, keyboard-first** (⌘K command bar), 44px+ touch targets,
    WCAG AA contrast, reduced-motion respected (gentler, not frozen).
 7. **Audit + undo.** Every AI action logs what, why, source, confidence, and undo where possible.
-8. **Risk panel.** Expiring papers, insurance gaps, security, deadlines — one place.
+8. **Risk panel.** Expiring papers, insurance gaps, security, deadlines, one place.
 
 Design research basis: MotionSites app/dashboard prompts (animated previews,
 one-screen dashboards) [motionsites.co]; Behance "AI-Powered Life Management
 SaaS Dashboard" (light mode, multi-tier nav, life pillars) [behance.net/gallery/256342845];
 Dribbble for micro-interactions, Mobbin for real shipped flows, Awwwards for
-motion — with the warning that dashboard shots invent numbers and skip empty/error
+motion, with the warning that dashboard shots invent numbers and skip empty/error
 states, which this PRD explicitly designs for. Your design knowledge base
 (13 Dec 2026) governs: mode first (Operate), motion budget, border rules,
-accent ≤5–10%, one hero element per view.
+accent ≤5 to 10%, one hero element per view.
 
 Skills deployed for v0 prototype: frontend-design, impeccable principles,
 baseline-ui, apple-design, mobile-native, animate / choreograph /
@@ -69,9 +69,9 @@ freshness SLA, empty-state connect action. No domain ships with fake data.
 
 ## 4. Verified current state (checked 14 Dec 2026, 11:31 WAT)
 
-- **Gmail: connected** — [owner mailbox]. Inbox,
+- **Gmail: connected**, [owner mailbox]. Inbox,
   thousands of unread threads. Primary [owner mailbox]
-  is **not** the connected mailbox — add it or switch default. This is the
+  is **not** the connected mailbox, add it or switch default. This is the
   single biggest EA win available today: triage, invoices, papers, renewals
   all hide in that unread pile.
 - **Apple Health: connector exists, 0 records synced** (daily-metrics, sleep,
@@ -81,14 +81,14 @@ freshness SLA, empty-state connect action. No domain ships with fake data.
 - **Not connected:** bank/money, calendar write path to confirm, iCloud
   (Calendar/Contacts/Reminders/Notes/Drive), car, house/smart home, insurance.
 
-## 5. iPhone / MCP research — verified, not pasted
+## 5. iPhone / MCP research, verified, not pasted
 
 Verified live 14 Dec 2026:
 - **epinethrone/icloud-mcp** (GitHub, MIT, self-hosted): Mail, Calendar,
   Contacts, Reminders, Notes, iCloud Drive, Maps, Messages, Health, Photos;
-  126–134 tools; app-specific password; Mac helper for Reminders/Notes/Drive/
+  126 to 134 tools; app-specific password; Mac helper for Reminders/Notes/Drive/
   Messages/Photos/Health; Health via iPhone Shortcut writing to iCloud Drive;
-  approval-first, prompt-injection safety. Strongest candidate — **but** it
+  approval-first, prompt-injection safety. Strongest candidate, **but** it
   needs SkillSpector gate + your approval before install, and a Mac or
   self-hosted server for the helper half. Without a Mac, Mail/Calendar/Contacts
   still work over standard protocols.
@@ -107,7 +107,7 @@ Verified live 14 Dec 2026:
 
 Recommended iPhone stack: (1) Muse Apple Health sync permission,
 (2) icloud-mcp read-only first (Calendar/Contacts/Reminders), gated,
-(3) 3–5 allowlisted Shortcuts (log expense, scan document, health export,
+(3) 3 to 5 allowlisted Shortcuts (log expense, scan document, health export,
 family update, car/house action), (4) PWA push for approvals only.
 
 ## 6. Architecture
@@ -139,12 +139,12 @@ Stack (your adopted stack, free tiers first): Next.js/React PWA, Supabase or
 Neon Postgres, Clerk auth, Cloudflare hosting/R2, Resend, PostHog, Sentry,
 Upstash queues. Desktop later: Tauri shell, same UI, local file/car/house access.
 
-## 7. Heartbeat — per minute
+## 7. Heartbeat, per minute
 
 - Dashboard client pings every **60 seconds**; pulse dot + "last ping HH:MM:SS WAT"
   + countdown ring. Implemented in v0 prototype now.
 - Server heartbeat job every minute: check connector freshness, approval
-  deadlines, missed syncs. **Deterministic script, not an LLM call** —
+  deadlines, missed syncs. **Deterministic script, not an LLM call** , 
   an agent waking every minute would burn tokens for nothing.
 - Escalation: 3 missed pings = amber; 10 = WhatsApp alert. Overnight
   summary at 06:00 WAT; weekly review Sunday.
@@ -157,7 +157,7 @@ real Gmail/health status, honest empty states, heartbeat live.
 **Phase 1 (week 1):** Gmail triage agent (unread pile → categories, papers,
 invoices, renewals), approval queue, calendar read, daily 06:00 brief.
 Success: inbox unread <100, zero missed deadlines.
-**Phase 2 (weeks 2–3):** iCloud read-only (gated install), Health sync,
+**Phase 2 (weeks 2 to 3):** iCloud read-only (gated install), Health sync,
 documents vault with expiry tracking, money via statement upload (no bank login).
 **Phase 3 (month 2):** Shortcuts actions, family sharing with permissions,
 car/house/insurance registers, tax year-round tracker, Tauri desktop shell.

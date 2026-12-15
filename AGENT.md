@@ -1,4 +1,4 @@
-# AGENT.md — drive this Executive Assistant natively
+# AGENT.md, drive this Executive Assistant natively
 
 For Muse, Grok, Dots, Claude, Claude Code, Codex, OpenCode, or any agent.
 Hand your agent this repo link; it sets everything up, pausing only for
@@ -7,9 +7,9 @@ details only you can give.
 ## Setup (agent follows end to end)
 1. Clone, read README.md. Ask the user: name, timezone, mailboxes,
    domains on/off, approval risk levels. Store answers in their own
-   config/store — never commit personal data.
-2. Power choice, ask once: (a) driver mode — you reason, EA has no LLM;
-   (b) bring-your-own-AI — user connects any OpenAI-compatible endpoint
+   config/store, never commit personal data.
+2. Power choice, ask once: (a) driver mode, you reason, EA has no LLM;
+   (b) bring-your-own-AI, user connects any OpenAI-compatible endpoint
    (base_url + model in config.toml, key via secure entry into env/vault,
    never chat, never a file); (c) deterministic only.
 3. Connect mail read-only first. Triage, count by scope, queue bulk
