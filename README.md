@@ -2,7 +2,7 @@
 
 # Executive Assistant
 
-**Executive Assistant is an agentic workflow with a web dashboard to help busy professionals keep health, money, family, documents and daily admin in one place with an approval queue that asks a human only where a human should decide.**
+**Executive Assistant is a personal life dashboard to help one busy owner run health, money, family, documents and home admin with deterministic agents, an approval queue and bring your own AI.**
 
 **An agentic workflow with a dashboard face.** It automates the admin of a whole
 life, health, routine, family, kids, money, tax, documents, papers, cars, house,
@@ -30,6 +30,28 @@ emergency readiness, and asks a human only where a human should decide.
 
 Maintainer: Peter Archibong (ArchibongHQ)
 
+**Status:** v0.4.4. Reference dashboard, triage, approval queue, heartbeat,
+news ticker, voice, music, smart home registry and health recommendations.
+Last verified: 15 December 2026. The hosted dashboard carries live data;
+the reference dashboard in this repo runs on labelled demo data only.
+
+| Surface | State |
+|---|---|
+| Reference dashboard (`app/index.html`) | Ready, demo data labelled |
+| Triage, approval queue, heartbeat | Ready, tested |
+| News, voice, music, smart home, health modules | Ready, tested |
+| Desktop shell (Tauri) | Scaffold, not compiled |
+| Live account sync | Depends on your connectors |
+
+![Reference dashboard on desktop, demo data labelled](docs/screenshots/dashboard-desktop.png)
+
+*Reference dashboard, desktop, rendered from `app/index.html` in this repo.
+Demo data only, clearly labelled. No personal data.*
+
+<img src="docs/screenshots/dashboard-phone.png" alt="Reference dashboard on a phone, demo data labelled" width="300">
+
+*Reference dashboard, phone width, same file, demo data only.*
+
 ---
 
 ## Table of contents
@@ -52,6 +74,16 @@ Maintainer: Peter Archibong (ArchibongHQ)
 - [Roadmap](#roadmap)
 - [FAQ](#faq)
 - [Contributing](#contributing)
+- [Workflow](#workflow)
+- [Architecture](#architecture)
+- [Standard Procedure](#standard-procedure)
+- [Agent Skill + MCP](#agent-skill--mcp)
+- [Principles](#principles)
+- [Repository Map](#repository-map)
+- [Development Commands](#development-commands)
+- [Core Concepts](#core-concepts)
+- [Release Builds](#release-builds)
+- [Legal](#legal)
 - [License](#license)
 
 ---
@@ -492,12 +524,114 @@ Issues and pull requests are welcome.
 - Security-sensitive changes get the checklist treatment in
   `docs/SECURITY-CHECKLIST.md`.
 
+## Workflow
+
+```mermaid
+flowchart LR
+    A[Connect a source] --> B[Deterministic agents classify and count]
+    B --> C{Needs your yes?}
+    C -- Yes --> D[Approval queue]
+    C -- No --> E[Logged, reversible action]
+    D --> F[You approve or reject]
+    E --> G[Dashboard and daily brief]
+    F --> G
+```
+
+## Architecture
+
+Sources feed deterministic core modules in `src/`. The dashboard in `app/`
+is a single static file. An optional model, or an external agent through
+MCP and CLI tools, adds judgement only. Money maths, dates, deadlines and
+counts stay in tested code, never in a model.
+
+## Standard Procedure
+
+1. Download the release zip or clone the repo.
+2. Run the tests once, see Development Commands.
+3. Copy `config.example.toml`, set your profile, keep keys in env or vault.
+4. Open the reference dashboard, then connect one source at a time.
+5. Approve or reject queued items daily. Nothing sends without your yes.
+
+## Agent Skill + MCP
+
+`AGENT.md` tells Claude, Codex or any coding agent how to drive this
+project. `src/mcp_server.py` exposes the tool surface over MCP and
+JSON-stdio. Write, send, pay, delete, submit and share tools are
+owner-token gated. Driver mode needs no model inside the assistant.
+
+## Principles
+
+- Deterministic first, model for judgement only.
+- Approval by risk, read-only by default, audit plus undo.
+- Empty is honest. No invented users, wins, balances or deadlines.
+- User-agnostic. No name, mailbox, country or currency baked in.
+- Secrets in env or vault only, never in files or chat.
+
+## Repository Map
+
+| Path | What |
+|---|---|
+| `app/index.html` | Reference dashboard, single file, demo data labelled |
+| `src/` | Deterministic modules: triage, news, voice, music, health, money, registers, smart home, MCP |
+| `tests/` | Test suite, one file per module |
+| `docs/` | PRD, dashboard, ticker, voice, music, health and security docs |
+| `docs/screenshots/` | README screenshots, rendered from the reference dashboard |
+| `src-tauri/` | Desktop shell scaffold |
+| `config.example.toml` | Example configuration, no secrets |
+| `AGENT.md` | Instructions for a coding agent driving the project |
+
+## Development Commands
+
+```bash
+PYTHONPATH=src python3 -m pytest tests/ -q
+python3 -m http.server 8080 --directory app
+```
+
+## Core Concepts
+
+- **Approval queue:** every risky action waits for the owner.
+- **Heartbeat:** a ping every 60 seconds proves the system is alive.
+- **Bring your own AI:** any OpenAI-compatible endpoint, or none.
+- **Honest empty state:** not connected is a valid, labelled answer.
+
+## Release Builds
+
+Every release is on GitHub Releases with a zip attached, for example
+[v0.4.4](https://github.com/ArchibongHQ/executive-assistant/releases/tag/v0.4.4).
+GitHub holds code and release downloads only. The dashboard itself runs
+where you host it.
+
+## Legal
+
+Personal admin software, not medical, financial or legal advice. Health
+recommendations are general wellness guidance. Flagged results belong with
+a clinician. You own your data and your connectors.
+
 ## License
 
-[MIT](LICENSE), Copyright (c) 2026 Peter Archibong.
+```text
+MIT License
 
-Use it, fork it, build your own life operating system on it. If it saves you
-from one missed renewal, it did its job.
+Copyright (c) 2026 Peter Archibong
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Dashboard sync (v0.4.3)
 
