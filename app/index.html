@@ -1,298 +1,326 @@
-<!doctype html>
-<html lang="en" data-theme="light">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Executive Assistant</title>
-<meta name="description" content="Agentic life-admin dashboard: what your agents did, what needs your yes, what is coming.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Executive Assistant - Reference Dashboard (Demo)</title>
 <style>
-:root{--bg:#f6f6f4;--surface:#fff;--surface2:#efefec;--text:#171717;--muted:#5c5c58;--border:#e3e3de;--accent:#0a7d4f;--accent-soft:#e4f3ec;--amber:#b26a00;--amber-soft:#fbf0dd;--red:#b3261e;--red-soft:#fbe9e7;--radius:16px;--shadow:0 1px 2px rgba(0,0,0,.05)}
-html[data-theme="dark"]{--bg:#121211;--surface:#1c1c1b;--surface2:#262624;--text:#f2f2ef;--muted:#a8a8a2;--border:#333331;--accent:#3ecf8e;--accent-soft:#14352a;--amber:#f0b35c;--amber-soft:#3a2c14;--red:#ff8a80;--red-soft:#3d1a17;--shadow:none}
+:root{--bg:#0b1020;--panel:#141b31;--panel2:#1a2340;--text:#eef2ff;--muted:#9aa7c7;--line:#2a3560;--accent:#6ea8fe}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
 a{color:var(--accent)}
-button{font:inherit;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:11px;padding:8px 14px;min-height:44px;cursor:pointer;transition:transform .2s ease-out,background .2s ease-out}
-button:hover{background:var(--surface2)}
+button,input,select,textarea{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
 button:active{transform:scale(.96)}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-html[data-theme="dark"] button.primary{color:#0b2017;font-weight:600}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.layout{display:grid;grid-template-columns:64px 1fr;min-height:100vh}
-/* Left rail */
-.rail{border-right:1px solid var(--border);background:var(--surface);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px;position:sticky;top:0;height:100vh}
-.rail .logo{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:12px}
-html[data-theme="dark"] .rail .logo{color:#0b2017}
-.rail button{width:44px;height:44px;padding:0;border:none;background:none;font-size:18px;position:relative;border-radius:12px}
-.rail button[aria-current="page"]{background:var(--accent-soft)}
-.rail .badge{position:absolute;top:2px;right:2px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center;padding:0 4px}
-.rail .spacer{flex:1}
-main{max-width:1180px;width:100%;margin:0 auto;padding:24px 24px 48px}
-.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
-h1{font-size:28px;margin:0;letter-spacing:-.02em}
-.sub{color:var(--muted);margin:4px 0 0}
-.demo-tag{display:inline-block;background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:20px;vertical-align:middle;margin-left:8px}
-.ask{display:flex;gap:8px;margin:18px 0 4px}
-.ask input{flex:1;font:inherit;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--text);min-height:48px}
-.ask kbd{color:var(--muted);font-size:12px;align-self:center}
-/* Heartbeat */
-.heartbeat{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 14px;box-shadow:var(--shadow);font-size:13px}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none;animation:pulse 2s ease-out infinite}
-.dot.amber{background:var(--amber)} .dot.alert{background:var(--red)}
-@keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-soft)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.heartbeat .count{font-variant-numeric:tabular-nums;color:var(--muted)}
-/* Cards + stagger (40ms) */
-.grid{display:grid;gap:14px;margin-top:16px}
-.metrics{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
-.cols{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);animation:rise .3s ease-out both;animation-delay:calc(var(--i,0)*40ms)}
-@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.card h2{font-size:15px;margin:0 0 10px}
-.card h2 .hint{color:var(--muted);font-weight:400;font-size:12px}
-.metric .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
-.metric .value{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;border-radius:8px;padding:0 4px;margin-left:-4px}
-.metric .note{color:var(--muted);font-size:13px}
-.flash{animation:flash .6s ease-out}
-@keyframes flash{0%{background:var(--accent-soft)}100%{background:transparent}}
-/* Approval queue */
-.queue{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.queue li{border:1px solid var(--border);border-radius:14px;padding:12px 14px;animation:rise .3s ease-out both;animation-delay:calc(var(--i,0)*40ms)}
-.queue .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.queue .title{font-weight:600}
-.queue .why{color:var(--muted);font-size:13px;margin-top:2px}
-.chip{font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:20px;background:var(--surface2);color:var(--muted);white-space:nowrap}
-.chip.high{background:var(--red-soft);color:var(--red)}
-.chip.med{background:var(--amber-soft);color:var(--amber)}
-.chip.low{background:var(--accent-soft);color:var(--accent)}
-.actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.actions button{min-height:40px;padding:6px 14px}
-.empty{color:var(--muted);border:1px dashed var(--border);border-radius:14px;padding:18px;text-align:center}
-.empty strong{color:var(--text);display:block;margin-bottom:4px}
-/* Feed + timeline */
-.feed,.timeline{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.feed li,.timeline li{display:flex;gap:10px;animation:rise .3s ease-out both;animation-delay:calc(var(--i,0)*40ms)}
-.feed .when,.timeline .when{color:var(--muted);font-size:12px;white-space:nowrap;padding-top:2px;min-width:64px}
-.feed .what small,.timeline .what small{display:block;color:var(--muted)}
-.undo{margin-left:auto;min-height:32px;padding:2px 10px;font-size:13px}
-/* Connector strip */
-.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.conn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:6px 12px;font-size:13px}
-.conn .cdot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
-.conn.ok .cdot{background:var(--accent)} .conn.need .cdot{background:var(--amber)}
-.conn small{color:var(--muted)}
-footer{color:var(--muted);font-size:12px;margin-top:28px}
-@media (max-width:640px){.layout{grid-template-columns:1fr}.rail{flex-direction:row;height:auto;position:static;border-right:none;border-bottom:1px solid var(--border);padding:8px 12px;overflow-x:auto}.rail .spacer{display:none}main{padding:16px 14px 40px}}
-@media (prefers-reduced-motion:reduce){
-  /* Gentler, not frozen: keep state changes readable, drop travel + pulse spread */
-  *,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
-  .dot{animation:none}
-  button:active{transform:none}
-}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Ticker */
+.ticker{display:flex;align-items:stretch;background:#05070f;border-bottom:2px solid #c8102e;overflow:hidden}
+.ticker .bug{background:#c8102e;color:#fff;font-weight:800;letter-spacing:.08em;padding:8px 14px;display:flex;align-items:center;z-index:2}
+.ticker .track-wrap{flex:1;overflow:hidden;display:flex;align-items:center}
+.ticker .track{display:inline-flex;gap:48px;white-space:nowrap;padding-left:24px;will-change:transform;animation:ticker-roll linear infinite}
+.ticker:hover .track,.ticker.paused .track{animation-play-state:paused}
+@keyframes ticker-roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker .sep{color:#c8102e;font-weight:800}
+.ticker .controls{display:flex;gap:6px;align-items:center;padding:4px 8px;z-index:2;background:#05070f}
+.ticker .controls label{color:var(--muted);font-size:12px}
+/* Layout */
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 41px)}
+aside{border-right:1px solid var(--line);padding:14px 10px;background:#0d1326}
+aside h1{font-size:17px;margin:4px 8px 2px}
+.demo-badge{display:inline-block;background:#f5c542;color:#111;font-weight:700;font-size:11px;border-radius:999px;padding:2px 8px;margin:4px 8px 12px}
+nav{display:flex;flex-direction:column;gap:4px}
+.cat{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-left:4px solid var(--cat,#888);border-radius:8px;padding:9px 10px}
+.cat .dot{width:10px;height:10px;border-radius:50%;background:var(--cat,#888);flex:none}
+.cat[aria-current="page"]{background:var(--panel2);border-color:var(--line);border-left-color:var(--cat,#888)}
+.cat.dragging{opacity:.45}
+.cat .grip{margin-left:auto;color:var(--muted);cursor:grab}
+main{padding:20px;max-width:1100px;width:100%;margin:0 auto}
+.view-head{border-left:6px solid var(--cat,#888);padding-left:14px;margin-bottom:16px}
+.view-head h2{margin:0 0 4px}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--cat,#888);border-radius:12px;padding:14px;animation:rise .3s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card h3{margin:0 0 8px;font-size:15px}
+ul.clean{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:12px;color:var(--muted)}
+section.bottom{margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel)}
+summary{cursor:pointer;font-weight:600}
+.brand-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+textarea{width:100%;min-height:90px}
+iframe.player{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}nav{flex-direction:row;flex-wrap:wrap}.cat{width:auto}.cat .grip{display:none}}
+@media(prefers-reduced-motion:reduce){.ticker .track{animation:none}.card{animation:none}button:active{transform:none}}
 </style>
 </head>
 <body>
-<div class="layout">
-  <nav class="rail" aria-label="Domains">
-    <div class="logo" aria-hidden="true">EA</div>
-    <button aria-current="page" title="Home">⌂</button>
-    <button title="Approvals" id="rail-approvals">✓<span class="badge" id="rail-badge">3</span></button>
-    <button title="Calendar">▦</button>
-    <button title="Documents">▤</button>
-    <button title="Health">♥</button>
-    <button title="Money">◉</button>
-    <button title="House">⌂</button>
-    <button title="Cars">▣</button>
-    <button title="Family">◎</button>
-    <div class="spacer"></div>
-    <button id="theme" title="Toggle light / dark" aria-label="Toggle light or dark theme">◐</button>
-  </nav>
-
-  <main>
-    <div class="topbar">
-      <div>
-        <h1><span id="greeting">Good morning</span><span class="demo-tag">DEMO</span></h1>
-        <p class="sub" id="summary">Demo data, labelled. A real deployment shows only connected data — nothing here is a real person, balance or deadline.</p>
-      </div>
-      <div class="heartbeat" role="status" aria-label="Heartbeat status">
-        <span class="dot" id="hb-dot"></span>
-        <span id="hb-text">Heartbeat OK</span>
-        <span class="count" id="hb-count">next ping in 60s</span>
-      </div>
-    </div>
-
-    <form class="ask" id="ask-form">
-      <input id="ask" type="text" placeholder="Ask anything — “what expires this month?”" aria-label="Ask anything" autocomplete="off">
-      <kbd>⌘K</kbd>
-      <button class="primary" type="submit">Ask</button>
-    </form>
-    <p class="sub" id="ask-answer" hidden></p>
-
-    <section class="grid metrics" aria-label="Key numbers">
-      <div class="card metric" style="--i:0"><div class="label">Needs your yes</div><div class="value" id="m-approvals" data-target="3">0</div><div class="note">ranked by urgency</div></div>
-      <div class="card metric" style="--i:1"><div class="label">Handled overnight</div><div class="value" data-target="42">0</div><div class="note">DEMO · all logged, undoable</div></div>
-      <div class="card metric" style="--i:2"><div class="label">Inbox unread</div><div class="value" data-target="128">0</div><div class="note">DEMO · Primary only</div></div>
-      <div class="card metric" style="--i:3"><div class="label">Expiring ≤ 90 days</div><div class="value" data-target="2">0</div><div class="note">DEMO · papers + insurance</div></div>
-      <div class="card metric" style="--i:4"><div class="label">Heartbeat</div><div class="value" id="m-hb">60s</div><div class="note" id="m-hb-note">one ping per minute</div></div>
-      <div class="card metric" style="--i:5"><div class="label">Domains connected</div><div class="value" data-target="1">0</div><div class="note">of 18 · connect more below</div></div>
-    </section>
-
-    <!-- Approval queue first: the one place a human must decide -->
-    <section class="grid" aria-label="Approval queue">
-      <div class="card" style="--i:0">
-        <h2>Needs your yes <span class="hint">DEMO items · approve, edit or reject — nothing sends, deletes or pays without you</span></h2>
-        <ul class="queue" id="queue"></ul>
-        <div class="empty" id="queue-empty" hidden><strong>Queue clear</strong>Nothing needs you right now. New items land here ranked by urgency × deadline.</div>
-      </div>
-    </section>
-
-    <section class="grid cols">
-      <div class="card" style="--i:0">
-        <h2>What your AI did <span class="hint">DEMO feed · every action logged with undo</span></h2>
-        <ul class="feed" id="feed"></ul>
-      </div>
-      <div class="card" style="--i:1">
-        <h2>Coming up <span class="hint">30 / 90 / 365 days, all domains</span></h2>
-        <ul class="timeline" id="timeline"></ul>
-      </div>
-    </section>
-
-    <section class="grid cols" aria-label="Domains">
-      <div class="card" style="--i:0"><h2>Health</h2>
-        <div class="empty"><strong>Not connected</strong>No health data yet — and none invented. Connect Apple Health sync or upload labs to light this up.<div class="actions" style="justify-content:center"><button>Connect health</button></div></div>
-      </div>
-      <div class="card" style="--i:1"><h2>Money</h2>
-        <div class="empty"><strong>Not connected</strong>No bank login, ever. Upload a statement and categorisation, subscriptions and tax tracking start from it.<div class="actions" style="justify-content:center"><button>Upload statement</button></div></div>
-      </div>
-      <div class="card" style="--i:2"><h2>Family</h2>
-        <div class="empty"><strong>Not set up</strong>Add family members and choose, per domain, who sees what. Nobody is added for you.<div class="actions" style="justify-content:center"><button>Add family</button></div></div>
-      </div>
-    </section>
-
-    <div class="strip" aria-label="Connector status">
-      <span class="conn ok"><span class="cdot"></span>Gmail <small>connected · DEMO</small></span>
-      <span class="conn need"><span class="cdot"></span>Apple Health <small>needs your tap</small></span>
-      <span class="conn"><span class="cdot"></span>iCloud <small>not connected</small></span>
-      <span class="conn"><span class="cdot"></span>Money <small>statement upload</small></span>
-      <span class="conn"><span class="cdot"></span>Cars / House <small>registers empty</small></span>
-    </div>
-
-    <footer>Executive Assistant · user-agnostic · bring your own AI (any OpenAI-compatible endpoint) or let any agent drive it via MCP/CLI · deterministic core, model for judgement only · MIT.</footer>
-  </main>
+<div class="ticker" id="ticker" aria-label="News ticker">
+  <div class="bug">NEWS</div>
+  <div class="track-wrap"><div class="track" id="tickerTrack"></div></div>
+  <div class="controls">
+    <button id="tickerPause" type="button">Pause</button>
+    <label>Speed <input id="tickerSpeed" type="number" min="20" max="400" step="10" value="130" style="width:70px" aria-label="Ticker speed, pixels per second"></label>
+  </div>
 </div>
-
+<div class="layout">
+  <aside>
+    <h1>Executive Assistant</h1>
+    <span class="demo-badge">DEMO DATA</span>
+    <nav id="rail" aria-label="Categories. Drag to rearrange."></nav>
+    <p class="muted" style="font-size:12px;padding:0 8px">Drag categories to rearrange. Order is saved on this device. <button id="railReset" type="button">Reset order</button></p>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
 <script>
 "use strict";
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* Theme: stored choice wins, else system */
-const root = document.documentElement;
-try {
-  const saved = localStorage.getItem("ea-theme");
-  if (saved) root.dataset.theme = saved;
-  else if (matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
-} catch (e) { /* storage unavailable (e.g. sandboxed frame): theme still toggles in-session */ }
-document.getElementById("theme").addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  try { localStorage.setItem("ea-theme", root.dataset.theme); } catch (e) {}
-});
-
-/* Greeting by local hour */
-const hour = new Date().getHours();
-document.getElementById("greeting").textContent =
-  hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
-
-/* Rolling numbers: 600ms ease-out count-up, instant under reduced motion */
-function roll(el, target) {
-  if (reduced || target === 0) { el.textContent = target.toLocaleString(); return; }
-  const start = performance.now(), dur = 600;
-  (function frame(now) {
-    const t = Math.min(1, (now - start) / dur), eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = Math.round(target * eased).toLocaleString();
-    if (t < 1) requestAnimationFrame(frame);
-  })(start);
-}
-document.querySelectorAll(".metric .value[data-target]").forEach(el => roll(el, +el.dataset.target));
-
-function flash(el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
-
-/* Approval queue (DEMO). Decisions update counts + feed locally;
-   a real deployment posts to the approval API with the owner's token. */
-const queue = [
-  { id: "q1", title: "Archive 62 unread Promotions threads", why: "Bulk action · reversible · exact count shown before you decide", risk: "low", chip: "ARCHIVE" },
-  { id: "q2", title: "Passport renewal window opens in 74 days", why: "DEMO deadline · papers domain · book the appointment slot?", risk: "med", chip: "DEADLINE" },
-  { id: "q3", title: "Reply draft ready: invoice query", why: "DEMO draft · sending always needs your yes, edit first if you like", risk: "high", chip: "SEND" }
+/* Reference dashboard. Demo data only. No personal data. */
+const CATEGORIES=[
+ {id:"home",label:"Home",color:"#6ea8fe",blurb:"General view of every category."},
+ {id:"approvals",label:"Approvals",color:"#f5c542",blurb:"Items waiting for your yes or no."},
+ {id:"todos",label:"To-dos",color:"#4ade80",blurb:"Tasks and next actions."},
+ {id:"calendar",label:"Calendar",color:"#38bdf8",blurb:"Schedule and coming dates."},
+ {id:"documents",label:"Documents",color:"#c084fc",blurb:"Papers, expiry dates and renewals."},
+ {id:"health",label:"Health",color:"#fb7185",blurb:"Activity, sleep and regimen."},
+ {id:"money",label:"Money",color:"#34d399",blurb:"Spending, subscriptions and tax buckets."},
+ {id:"family",label:"Family",color:"#fbbf24",blurb:"Family members and shared items."},
+ {id:"news",label:"News",color:"#ef4444",blurb:"Nigerian and global headlines."},
+ {id:"voice",label:"Voice",color:"#a78bfa",blurb:"Spoken notifications and controls."},
+ {id:"music",label:"Music",color:"#f472b6",blurb:"Imported playlists, streamed from public listings."},
+ {id:"smarthome",label:"Smart Home",color:"#22d3ee",blurb:"Brands, tiers and connect guides."},
+ {id:"homelab",label:"Home Lab",color:"#94a3b8",blurb:"Hub, servers, services and network."},
+ {id:"settings",label:"Settings",color:"#e2e8f0",blurb:"Profile, connections and preferences."}
 ];
-const feed = [
-  { when: "06:00", what: "Daily brief compiled", small: "DEMO · 42 items triaged, 3 need you" },
-  { when: "05:58", what: "Inbox classified deterministically", small: "deadline / security / money first · no model call" },
-  { when: "05:57", what: "Heartbeat healthy all night", small: "60s ping · 0 misses" }
+const DEMO={
+ approvals:["Demo: approve newsletter cleanup","Demo: approve subscription renewal"],
+ todos:["Demo: upload a statement file","Demo: book a dentist visit"],
+ calendar:["Demo: team standup 09:00","Demo: family call 19:00"],
+ documents:["Demo: passport expires in 90 days","Demo: insurance renews in 30 days"],
+ health:["Demo: 6,200 steps yesterday","Demo: sleep 7h 10m"],
+ money:["Demo: subscriptions found: 3","Demo: monthly spend summary ready"],
+ family:["Demo: shared shopping list updated"],
+ news:["Demo headline: markets open higher","Demo headline: national team wins friendly"],
+ settings:["Demo: profile not set","Demo: bring your own AI endpoint not set"]
+};
+const HEADLINES=["Nigeria: demo headline one","Global: demo headline two","Lagos: demo headline three","Business: demo headline four","Sport: demo headline five"];
+const BRANDS=[
+ ["Philips Hue","Direct API","Local bridge. Press the bridge link button, then save the app key in your vault."],
+ ["Aqara","Via Home Assistant","Pair devices to an Aqara hub or Home Assistant, then connect Home Assistant here."],
+ ["SwitchBot","Direct API","Enable cloud API in the SwitchBot app and store the token in your vault."],
+ ["TP-Link Kasa","Direct API","Same Wi-Fi network. No cloud account needed for local control."],
+ ["Samsung SmartThings","Direct API","Create a personal access token in SmartThings and store it in your vault."],
+ ["Google Home","Via Matter","Share Matter devices from Google Home to a Matter controller. No direct API."],
+ ["Apple Home","Via Matter","Share Matter devices from Apple Home. HomeKit itself has no cloud API."],
+ ["Home Assistant","Direct API","Create a long lived access token in your profile and store it in your vault."],
+ ["Crestron","Integrator only","Ask your installer for a KNX or IP gateway interface in the project scope."],
+ ["Savant","Integrator only","Ask your installer what control interface the system exposes."],
+ ["Control4","Integrator only","Ask your dealer about a driver or gateway for third party control."],
+ ["Patobe Smart Homes","Integrator only","Nigerian integrator. Agree a KNX or IP gateway in the project scope."],
+ ["Lead Automation Technology","Integrator only","Nigerian integrator. Agree the control interface before sign off."],
+ ["Delan Technologies","Integrator only","Nigerian integrator. Agree the control interface before sign off."],
+ ["ADT","Via Home Assistant","Community integration only. Security actions always need owner approval."],
+ ["Vivint","Via Home Assistant","Community integration only. Security actions always need owner approval."],
+ ["SimpliSafe","Via Home Assistant","Community integration only. Security actions always need owner approval."]
 ];
-const timeline = [
-  { when: "7 days", what: "Insurance renewal quote due", small: "DEMO · house domain" },
-  { when: "30 days", what: "Car service interval", small: "DEMO · cars register" },
-  { when: "90 days", what: "Passport renewal window", small: "DEMO · papers domain" },
-  { when: "365 days", what: "Tax year closes", small: "DEMO · money domain" }
-];
-
-const queueEl = document.getElementById("queue");
-function renderQueue() {
-  queueEl.innerHTML = queue.map((q, i) =>
-    `<li style="--i:${i}"><div class="row"><div><div class="title">${q.title}</div>` +
-    `<div class="why">${q.why}</div></div><span class="chip ${q.risk}">${q.chip}</span></div>` +
-    `<div class="actions"><button class="primary" data-act="approve" data-id="${q.id}">Approve</button>` +
-    `<button data-act="edit" data-id="${q.id}">Edit</button>` +
-    `<button data-act="reject" data-id="${q.id}">Reject</button></div></li>`).join("");
-  document.getElementById("queue-empty").hidden = queue.length > 0;
-  const m = document.getElementById("m-approvals");
-  m.textContent = queue.length; flash(m);
-  const badge = document.getElementById("rail-badge");
-  badge.textContent = queue.length; badge.style.display = queue.length ? "" : "none";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("ea."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ea."+k,JSON.stringify(v))}catch(e){}}};
+let current="home";
+/* Rail: colour branded, drag reorder, persisted */
+function railOrder(){
+ const saved=store.get("railOrder",null);
+ if(!Array.isArray(saved))return CATEGORIES.map(c=>c.id);
+ const ids=saved.filter(id=>CATEGORIES.some(c=>c.id===id));
+ CATEGORIES.forEach(c=>{if(!ids.includes(c.id))ids.push(c.id)});
+ return ids;
 }
-queueEl.addEventListener("click", e => {
-  const btn = e.target.closest("button[data-act]"); if (!btn) return;
-  const idx = queue.findIndex(q => q.id === btn.dataset.id); if (idx < 0) return;
-  const [item] = queue.splice(idx, 1);
-  feed.unshift({ when: "now", what: `${btn.dataset.act === "reject" ? "Rejected" : btn.dataset.act === "edit" ? "Sent back for edit" : "Approved"}: ${item.title}`,
-                 small: "DEMO · logged in audit trail" });
-  renderQueue(); renderFeed();
-});
-function renderFeed() {
-  document.getElementById("feed").innerHTML = feed.slice(0, 6).map((f, i) =>
-    `<li style="--i:${i}"><span class="when">${f.when}</span><span class="what">${f.what}<small>${f.small}</small></span>` +
-    `<button class="undo">Undo</button></li>`).join("");
+function renderRail(){
+ const rail=$("#rail");rail.innerHTML="";
+ railOrder().forEach(id=>{
+  const c=CATEGORIES.find(x=>x.id===id);
+  const b=document.createElement("button");
+  b.className="cat";b.type="button";b.draggable=true;b.dataset.id=id;
+  b.style.setProperty("--cat",c.color);
+  if(id===current)b.setAttribute("aria-current","page");
+  b.innerHTML='<span class="dot" aria-hidden="true"></span>'+esc(c.label)+'<span class="grip" aria-hidden="true">::</span>';
+  b.addEventListener("click",()=>show(id));
+  b.addEventListener("dragstart",e=>{b.classList.add("dragging");e.dataTransfer.setData("text/plain",id)});
+  b.addEventListener("dragend",()=>b.classList.remove("dragging"));
+  b.addEventListener("dragover",e=>e.preventDefault());
+  b.addEventListener("drop",e=>{
+   e.preventDefault();
+   const from=e.dataTransfer.getData("text/plain");
+   const order=railOrder().filter(x=>x!==from);
+   order.splice(order.indexOf(id),0,from);
+   store.set("railOrder",order);renderRail();
+  });
+  rail.appendChild(b);
+ });
 }
-document.getElementById("timeline").innerHTML = timeline.map((t, i) =>
-  `<li style="--i:${i}"><span class="when">${t.when}</span><span class="what">${t.what}<small>${t.small}</small></span></li>`).join("");
-renderQueue(); renderFeed();
-
-/* Ask bar: honest in demo — no model connected, so say so */
-document.getElementById("ask-form").addEventListener("submit", e => {
-  e.preventDefault();
-  const q = document.getElementById("ask").value.trim(); if (!q) return;
-  const a = document.getElementById("ask-answer");
-  a.hidden = false;
-  a.textContent = "DEMO: no AI connected in this page. Connect your own OpenAI-compatible endpoint, or drive it with your agent via MCP/CLI, and answers come from your real data.";
+$("#railReset").addEventListener("click",()=>{store.set("railOrder",null);renderRail()});
+/* Ticker: CNN style continuous roll, speed default 130, pause on hover */
+function renderTicker(){
+ const speed=Number(store.get("tickerSpeed",130))||130;
+ $("#tickerSpeed").value=speed;
+ const items=HEADLINES.map(h=>"<span>"+esc(h)+"</span>").join('<span class="sep">///</span>');
+ const track=$("#tickerTrack");
+ track.innerHTML=items+'<span class="sep">///</span>'+items+'<span class="sep">///</span>';
+ requestAnimationFrame(()=>{
+  const half=track.scrollWidth/2;
+  track.style.animationDuration=Math.max(5,half/speed)+"s";
+ });
+}
+$("#tickerSpeed").addEventListener("change",e=>{store.set("tickerSpeed",Number(e.target.value)||130);renderTicker()});
+$("#tickerPause").addEventListener("click",e=>{
+ const t=$("#ticker");t.classList.toggle("paused");
+ e.target.textContent=t.classList.contains("paused")?"Play":"Pause";
 });
-addEventListener("keydown", e => {
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); document.getElementById("ask").focus(); }
-});
-
-/* Heartbeat: one ping per minute, visible countdown.
-   Production: server script pings; 3 misses = amber, 10 = alert. */
-let secs = 60, misses = 0, lastPing = new Date();
-const hbText = document.getElementById("hb-text"), hbCount = document.getElementById("hb-count"),
-      hbDot = document.getElementById("hb-dot"), mHb = document.getElementById("m-hb"),
-      mHbNote = document.getElementById("m-hb-note");
-setInterval(() => {
-  secs--;
-  if (secs <= 0) {
-    secs = 60; lastPing = new Date(); misses = 0;
-    hbDot.className = "dot";
-    hbText.textContent = "Heartbeat OK · last ping " + lastPing.toLocaleTimeString();
-    mHb.textContent = "60s"; flash(mHb);
-    mHbNote.textContent = "last ping " + lastPing.toLocaleTimeString();
-  }
-  hbCount.textContent = "next ping in " + secs + "s";
-}, 1000);
+/* Voice: browser speechSynthesis, notifications, quiet hours */
+const voicePrefs=()=>Object.assign({on:false,rate:1,volume:1,quietStart:"22:00",quietEnd:"07:00"},store.get("voice",{}));
+function inQuietHours(now){
+ const p=voicePrefs();const mins=now.getHours()*60+now.getMinutes();
+ const toM=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
+ const a=toM(p.quietStart),b=toM(p.quietEnd);
+ return a<=b?(mins>=a&&mins<b):(mins>=a||mins<b);
+}
+const voiceQueue=[];
+function notify(text,priority){
+ voiceQueue.push({text,priority:priority||"normal",at:new Date().toISOString()});
+ voiceQueue.sort((x,y)=>(y.priority==="urgent")-(x.priority==="urgent"));
+ speakNext();renderVoiceQueue();
+}
+function speakNext(){
+ const p=voicePrefs();
+ if(!p.on||!("speechSynthesis" in window)||speechSynthesis.speaking)return;
+ const next=voiceQueue.find(n=>n.priority==="urgent"||!inQuietHours(new Date()));
+ if(!next)return;
+ voiceQueue.splice(voiceQueue.indexOf(next),1);
+ const u=new SpeechSynthesisUtterance(next.text);
+ u.rate=p.rate;u.volume=p.volume;
+ u.onend=()=>{speakNext();renderVoiceQueue()};
+ speechSynthesis.speak(u);
+}
+function renderVoiceQueue(){
+ const el=$("#voiceQueue");if(!el)return;
+ el.innerHTML=voiceQueue.length?voiceQueue.map(n=>"<li>"+esc(n.text)+' <span class="pill">'+esc(n.priority)+"</span></li>").join(""):'<li class="muted">Queue empty.</li>';
+}
+/* Views */
+function bottomSections(cat){
+ return '<section class="bottom" aria-label="Digest"><h3>Digest</h3><p class="muted">Demo digest for '+esc(cat.label)+'. In the live app this summarises only this category.</p></section>'
+ +'<section class="bottom" aria-label="Notifications"><h3>Notifications</h3><ul class="clean"><li>Demo: no new '+esc(cat.label)+' notifications.</li></ul></section>'
+ +'<section class="bottom" aria-label="Connection settings"><h3>Connection settings</h3><p class="muted">Status: not connected (demo). Tokens and keys stay in your vault, never in this page. See the ? connect guides where shown.</p></section>';
+}
+function cardList(cat,items){
+ return '<div class="grid"><div class="card" style="--cat:'+cat.color+'"><h3>'+esc(cat.label)+'</h3><ul class="clean">'
+ +items.map(i=>"<li>"+esc(i)+"</li>").join("")+"</ul></div></div>";
+}
+function voiceView(cat){
+ const p=voicePrefs();
+ return '<div class="card" style="--cat:'+cat.color+'"><h3>Voice notifications</h3>'
+ +'<p class="muted">When on, new notifications are spoken as they land, while this page is open. Quiet hours hold non urgent items.</p>'
+ +'<div class="row"><label><input type="checkbox" id="voiceOn" '+(p.on?"checked":"")+'> Voice on</label>'
+ +'<label>Speed <input type="range" id="voiceRate" min="0.5" max="2" step="0.1" value="'+p.rate+'"></label>'
+ +'<label>Volume <input type="range" id="voiceVol" min="0" max="1" step="0.1" value="'+p.volume+'"></label></div>'
+ +'<div class="row" style="margin-top:8px"><label>Quiet from <input type="time" id="quietStart" value="'+p.quietStart+'"></label>'
+ +'<label>to <input type="time" id="quietEnd" value="'+p.quietEnd+'"></label>'
+ +'<button type="button" id="voiceTest">Test voice</button>'
+ +'<button type="button" id="voiceDemo">Send demo notification</button></div>'
+ +'<h4>Queue</h4><ul class="clean" id="voiceQueue"></ul></div>';
+}
+function wireVoice(){
+ const save=()=>store.set("voice",{on:$("#voiceOn").checked,rate:Number($("#voiceRate").value),volume:Number($("#voiceVol").value),quietStart:$("#quietStart").value,quietEnd:$("#quietEnd").value});
+ ["voiceOn","voiceRate","voiceVol","quietStart","quietEnd"].forEach(id=>$("#"+id).addEventListener("change",()=>{save();speakNext()}));
+ $("#voiceTest").addEventListener("click",()=>notify("Voice test. Notifications will sound like this.","urgent"));
+ $("#voiceDemo").addEventListener("click",()=>notify("Demo notification: a new approval is waiting.","normal"));
+ renderVoiceQueue();
+}
+function musicView(cat){
+ const tracks=store.get("musicTracks",[]);
+ return '<div class="card" style="--cat:'+cat.color+'"><h3>Import a playlist</h3>'
+ +'<p class="muted">Paste a public Spotify, Apple Music or YouTube playlist link, or paste a song list, one per line as Artist - Title. No Premium or developer account. Songs stream from YouTube public listings.</p>'
+ +'<div class="row"><input id="musicLink" type="url" placeholder="Playlist link" style="flex:1" aria-label="Playlist link"><button type="button" id="musicImportLink">Import link</button></div>'
+ +'<textarea id="musicText" placeholder="Artist - Title, one per line" aria-label="Pasted song list" style="margin-top:8px"></textarea>'
+ +'<div class="row"><button type="button" id="musicImportText">Import list</button><span class="muted" id="musicStatus"></span></div></div>'
+ +'<div class="card" style="--cat:'+cat.color+';margin-top:14px"><h3>Now playing</h3><div id="musicPlayer"><p class="muted">Pick a song below. YouTube links play in the embedded player. Other songs open a YouTube search for the public listing.</p></div>'
+ +'<ul class="clean" id="musicTracks">'+tracks.map((t,i)=>'<li><button type="button" data-track="'+i+'">Play</button> '+esc(t)+"</li>").join("")+"</ul></div>";
+}
+function wireMusic(){
+ const status=t=>{$("#musicStatus").textContent=t};
+ $("#musicImportText").addEventListener("click",()=>{
+  const lines=$("#musicText").value.split("\n").map(s=>s.trim()).filter(Boolean);
+  if(!lines.length)return status("Paste at least one song.");
+  store.set("musicTracks",lines);show("music");
+ });
+ $("#musicImportLink").addEventListener("click",()=>{
+  const url=$("#musicLink").value.trim();
+  if(!/^https:\/\//.test(url))return status("Paste a full https playlist link.");
+  status("Link saved as demo import. The live app reads the public page and matches songs to YouTube.");
+  store.set("musicTracks",["Imported from link (demo): "+url]);show("music");
+ });
+ document.querySelectorAll("[data-track]").forEach(b=>b.addEventListener("click",()=>{
+  const t=store.get("musicTracks",[])[Number(b.dataset.track)]||"";
+  const m=t.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
+  $("#musicPlayer").innerHTML=m
+   ?'<iframe class="player" title="YouTube player" src="https://www.youtube.com/embed/'+esc(m[1])+'?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>'
+   :'<p>'+esc(t)+'</p><p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent(t)+'">Find public listing on YouTube</a></p>';
+ }));
+}
+function smartHomeView(cat){
+ return '<div class="brand-grid">'+BRANDS.map(b=>
+  '<div class="card" style="--cat:'+cat.color+'"><h3>'+esc(b[0])+'</h3><span class="pill">'+esc(b[1])+'</span>'
+  +'<p class="muted">Status: not connected (demo).</p>'
+  +'<details><summary>? Connect guide</summary><p>'+esc(b[2])+'</p><p class="muted">Locks, cameras and alarms always need owner approval before any action.</p></details></div>'
+ ).join("")+"</div>";
+}
+function homeLabView(cat){
+ const items=store.get("homelab",[{name:"Demo hub",kind:"Home Assistant",address:"192.168.1.10",status:"recorded"}]);
+ return '<div class="card" style="--cat:'+cat.color+'"><h3>Register</h3>'
+ +'<table><thead><tr><th>Name</th><th>Kind</th><th>Address</th><th>Status</th><th></th></tr></thead><tbody>'
+ +items.map((it,i)=>"<tr><td>"+esc(it.name)+"</td><td>"+esc(it.kind)+"</td><td>"+esc(it.address)+"</td><td>"+esc(it.status)+'</td><td><button type="button" data-lab-del="'+i+'">Remove</button></td></tr>').join("")
+ +'</tbody></table><div class="row" style="margin-top:10px">'
+ +'<input id="labName" placeholder="Name" aria-label="Name"><input id="labKind" placeholder="Kind" aria-label="Kind">'
+ +'<input id="labAddr" placeholder="Address" aria-label="Address"><button type="button" id="labAdd">Add entry</button></div>'
+ +'<p class="muted">This page records settings and status. It cannot reach a home network by itself. Tokens stay in your vault.</p></div>';
+}
+function wireHomeLab(){
+ $("#labAdd").addEventListener("click",()=>{
+  const items=store.get("homelab",[]);
+  items.push({name:$("#labName").value||"Unnamed",kind:$("#labKind").value||"Service",address:$("#labAddr").value||"",status:"recorded"});
+  store.set("homelab",items);show("homelab");
+ });
+ document.querySelectorAll("[data-lab-del]").forEach(b=>b.addEventListener("click",()=>{
+  const items=store.get("homelab",[]);items.splice(Number(b.dataset.labDel),1);
+  store.set("homelab",items);show("homelab");
+ }));
+}
+function show(id){
+ current=id;renderRail();
+ const cat=CATEGORIES.find(c=>c.id===id);
+ const main=$("#main");
+ let body="";
+ if(id==="home"){
+  body='<div class="grid">'+CATEGORIES.filter(c=>c.id!=="home").map(c=>
+   '<div class="card" style="--cat:'+c.color+'"><h3>'+esc(c.label)+'</h3><p class="muted">'+esc(c.blurb)+'</p>'
+   +'<button type="button" data-open="'+c.id+'">Open '+esc(c.label)+"</button></div>").join("")+"</div>";
+ }else if(id==="voice"){body=voiceView(cat)}
+ else if(id==="music"){body=musicView(cat)}
+ else if(id==="smarthome"){body=smartHomeView(cat)}
+ else if(id==="homelab"){body=homeLabView(cat)}
+ else{body=cardList(cat,DEMO[id]||["Demo: nothing here yet."])}
+ main.innerHTML='<div class="view-head" style="--cat:'+cat.color+'"><h2>'+esc(cat.label)+'</h2><p class="muted">'+esc(cat.blurb)+' <span class="pill">Demo data</span></p></div>'
+  +body+(id==="home"?"":bottomSections(cat));
+ document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.open)));
+ if(id==="voice")wireVoice();
+ if(id==="music")wireMusic();
+ if(id==="homelab")wireHomeLab();
+ main.focus({preventScroll:true});
+}
+renderTicker();
+show("home");
 </script>
 </body>
 </html>
