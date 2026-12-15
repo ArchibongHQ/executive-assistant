@@ -7,6 +7,12 @@ Executive Assistant is a personal life dashboard to help one busy owner run
 health, money, family, documents and home admin with deterministic agents,
 an approval queue and bring your own AI.
 
+## [0.4.2] - Home notifications and music widget
+
+- Home shows notifications only. Category settings and controls live in each category. Notifications are clickable into their category and speak through the voice queue when voice is on.
+- Who this is for, Build phases, domains and connector status moved to Settings.
+- Music is audio only through the official Spotify or Apple Music widget for the connected platform. Sign in inside the widget for full songs on a subscription; signed out plays previews.
+
 ## [0.4.0] - Dashboard sync
 
 The hosted dashboard and this repository now describe the same product.
