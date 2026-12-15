@@ -1,0 +1,55 @@
+# Reference Dashboard
+
+One file: `app/index.html`. Open it in any modern browser. No build step, no
+server, no account. All data in the file is demo data and is labelled as such.
+Nothing personal ships in it.
+
+## What it shows
+
+- Colour branded categories in the left bar: Approvals, To-dos, Calendar,
+  Documents, Health, Money, Family, News, Voice, Music, Smart Home,
+  Home Lab and Settings. Each keeps its colour in the tab, header and cards.
+  Labels stay visible, so colour is never the only signal.
+- Drag to rearrange the left bar. The order is saved in localStorage on that
+  device, with a reset button.
+- Home is the general view of every category. Tapping a category opens a
+  dedicated view for only that category. Every dedicated view ends with
+  Digest, Notifications and Connection settings, in that order.
+- CNN style news ticker: headlines roll right to left in a seamless loop,
+  pause on hover or with the Pause button. Speed setting defaults to 130
+  pixels per second and is saved on the device.
+- Voice panel: browser speechSynthesis. When voice is on, notifications
+  pushed to the queue are spoken as they land while the page is open.
+  Controls cover on and off, speed, volume and quiet hours. Quiet hours
+  hold non urgent items. Urgent items still speak.
+- Music panel: import a public Spotify, Apple Music or YouTube playlist
+  link, or paste a song list for private playlists. No Premium account and
+  no developer account. YouTube links play in the embedded official player.
+  Other songs link to a YouTube search for the public listing, because this
+  static reference file cannot run the matching service. The hosted app
+  matches songs to listings automatically after import.
+- Smart Home: all 17 brands with honest tiers (Direct API, Via Home
+  Assistant, Via Matter, Integrator only) and a ? connect guide on every
+  card. Locks, cameras and alarms always need owner approval.
+- Home Lab register: hub, servers, services and network entries with
+  recorded status, saved in localStorage.
+
+## Honest limits
+
+- This is a reference front end with demo data. It does not read mail,
+  health, money or home devices by itself.
+- A web page cannot reach a home network. Connection settings here record
+  status and guidance only. Tokens and keys stay in the owner vault, never
+  in the page or in localStorage.
+- Voice speaks only while the page is open. Browsers may need one tap
+  before speech is allowed.
+- Music matching can pick a wrong or missing public listing. The hosted
+  app marks those. This file links to search instead of guessing.
+- Reduced motion is respected: the ticker stops rolling and panel motion
+  is removed.
+
+## Settings saved on the device
+
+localStorage keys, all prefixed `ea.`: rail order, ticker speed, voice
+preferences, imported track list and home lab entries. Clear site data to
+reset everything.
