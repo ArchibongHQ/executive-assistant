@@ -505,8 +505,8 @@ The hosted dashboard and this repo now match. The reference app in `app/index.ht
 
 - News ticker rolls horizontally like a TV news strip, Nigeria and global headlines, speed setting with default 130, locations, types and filters. See `docs/NEWS-TICKER.md`.
 - Every category is colour branded. The left bar drags to rearrange, order saved. Home is the general view. Tapping a category opens its dedicated view, ending with Digest, Notifications and Connection settings.
-- Voice tab speaks new notifications aloud when switched on, with priority queue and quiet hours 22:00 to 07:00. See `docs/VOICE.md`.
-- Music tab imports a public Spotify, Apple Music or YouTube playlist link, or a pasted song list, matches songs to YouTube public listings by itself, and streams in the dashboard. No Premium account and no developer account needed. See `docs/PLAYLIST-IMPORT.md` and `docs/MUSIC.md`.
+- Voice notifications under Settings speak new notifications aloud when switched on, with priority queue and quiet hours 22:00 to 07:00. See `docs/VOICE.md`.
+- Music tab imports a public Spotify, Apple Music or YouTube playlist link, or a pasted song list, matches songs to YouTube public listings by itself to completion, no button, and streams in the dashboard. No Premium account and no developer account needed. See `docs/PLAYLIST-IMPORT.md` and `docs/MUSIC.md`.
 - Smart Home lists 17 brands with honest connection tiers and a connect guide on every card. Home Lab registers hub, servers, services and network. See `docs/SMART-HOME.md`.
 
 Honest limits: voice speaks only while the dashboard is open. Private playlists need a public link or a pasted list. A YouTube match can be wrong or missing and is marked, never faked. The dashboard cannot reach a home network by itself, so it holds settings and recorded status while tokens stay in the vault. Full history in `CHANGELOG.md`.
