@@ -1,6 +1,6 @@
-# Desktop shell (Tauri 2) — same UI, local superpowers
+# Desktop shell (Tauri 2): same UI, local superpowers
 
-The desktop app is a thin Tauri shell around `../app/index.html` — the exact
+The desktop app is a thin Tauri shell around `../app/index.html`: the exact
 same single file that runs as the hosted dashboard. One UI to maintain, two
 places it runs. The shell exists for what a browser tab cannot do: local
 files, the offline documents vault, car/house registers, OS keychain for
@@ -8,7 +8,7 @@ the owner's token.
 
 ## Prerequisites
 
-- Rust stable (`rustup`), Node is **not** required (no frontend build step —
+- Rust stable (`rustup`), Node is **not** required (no frontend build step
   `frontendDist` points straight at `../app`)
 - Tauri CLI: `cargo install tauri-cli --version "^2"`
 - Platform webview: Windows = WebView2 (preinstalled on Windows 11),
@@ -40,7 +40,7 @@ Outputs land in `src-tauri/target/release/bundle/`:
 
 Cross-compiling installers is not supported by Tauri: build each OS on that
 OS (or a CI matrix with one runner per OS). Attach the installers to the
-GitHub Release — distribution is the Release, deployment is the hosted
+GitHub Release: distribution is the Release, deployment is the hosted
 dashboard; the repo itself never deploys anything.
 
 ## Signing (before public distribution)
@@ -56,7 +56,7 @@ dashboard; the repo itself never deploys anything.
 
 - CSP locked to `'self'` (+ inline style/script, because the dashboard is
   one self-contained file; no external assets, ever)
-- Capabilities: `core:default` only — no filesystem/shell plugins until a
+- Capabilities: `core:default` only, no filesystem/shell plugins until a
   phase earns them, one permission at a time
 - Native commands never send/delete/pay/submit; high-risk actions stay
   behind the approval queue + owner token, identical to the hosted UI
@@ -66,5 +66,5 @@ dashboard; the repo itself never deploys anything.
 
 Scaffold: window + `shell_info` command + honest `vault_store` stub that
 errors until the documents vault lands. Not yet compiled in this staging
-pass — first `cargo tauri build` needs Rust + icons (above) on a machine
+pass, first `cargo tauri build` needs Rust + icons (above) on a machine
 per OS.
