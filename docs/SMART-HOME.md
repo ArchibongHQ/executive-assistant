@@ -1,4 +1,4 @@
-# Smart Home + Homelab — Support Plan
+# Smart Home + Homelab, Support Plan
 
 How the Executive Assistant connects to the home: which brands, by which
 path, with what honesty about limits. Companion code: `src/smarthome.py`
@@ -17,7 +17,7 @@ of truth and the two must agree.
    where they are simpler than going through the hub.
 3. **Security actions always need the owner.** Locks, cameras, alarms,
    security panels and garage doors require explicit owner approval for
-   every actuation — scenes and automations included. This rule is in
+   every actuation, scenes and automations included. This rule is in
    code (`ALWAYS_APPROVE_KINDS`) and cannot be configured away.
 4. **Dry-run by default.** A scene/automation first returns the exact
    commands it would send. Nothing moves until the owner (or an approved
@@ -48,7 +48,7 @@ of truth and the two must agree.
 | Aqara | Zigbee, Thread, Matter, Wi-Fi | Local or cloud | via_home_assistant | Pair sensors directly to HA (ZHA/Zigbee2MQTT) or via Aqara hub integration; newer hubs via Matter. No stable public local API, so no direct adapter. |
 | SwitchBot | Bluetooth, Wi-Fi, Matter | Cloud | direct_api | Cloud API v1.1, HMAC-signed (`SWITCHBOT_TOKEN`/`SWITCHBOT_SECRET`). Retrofit button pushers/curtains. Hub 2 gives Matter path to HA for local control. Builder is a follow-up slice. |
 | TP-Link Kasa | Wi-Fi | Local or cloud | direct_api | **Implemented builder.** Legacy LAN protocol TCP 9999, no account needed; plugs/switches/dimmers/energy. Watch for newer KLAP-auth firmware per device. |
-| Samsung SmartThings | Zigbee, Z-Wave, Wi-Fi, Matter, Thread | Cloud | direct_api | Cloud REST with `SMARTTHINGS_TOKEN`. Works, but cloud-dependent — prefer HA for automations that must not fail. Builder is a follow-up slice. |
+| Samsung SmartThings | Zigbee, Z-Wave, Wi-Fi, Matter, Thread | Cloud | direct_api | Cloud REST with `SMARTTHINGS_TOKEN`. Works, but cloud-dependent, prefer HA for automations that must not fail. Builder is a follow-up slice. |
 
 ### Voice platforms
 
@@ -66,10 +66,10 @@ of truth and the two must agree.
 ### Whole-home & luxury integrators (global + Nigerian)
 
 Crestron, Savant and Control4 are dealer-programmed platforms with no
-public consumer control API. The Nigerian integrators — **Patobe Smart
+public consumer control API. The Nigerian integrators, **Patobe Smart
 Homes** (full-estate KNX/Crestron), **Lead Automation Technology**
 (lighting, climate, energy, security, entertainment) and **Delan
-Technologies Limited** (home/hotel/office/cinema, AV, security) — install
+Technologies Limited** (home/hotel/office/cinema, AV, security), install
 those platforms and KNX systems project by project.
 
 Honest plan for all six (`integrator_only`):
@@ -97,24 +97,24 @@ queue, every time, no standing permission.
 
 ## Models in code
 
-- `Brand` — registry entry: category, protocols, local/cloud, auth
+- `Brand`, registry entry: category, protocols, local/cloud, auth
   description + env-var names, capabilities, tier, honest notes.
-- `Device` — id, name, brand, kind, room, state. `requires_approval`
+- `Device`, id, name, brand, kind, room, state. `requires_approval`
   is derived from kind (lock/camera/alarm/security_panel/garage_door).
-- `Scene` / `SceneAction` — named bundle of device commands.
-- `Automation` — trigger + scene; `requires_approval` can only add
+- `Scene` / `SceneAction`, named bundle of device commands.
+- `Automation`, trigger + scene; `requires_approval` can only add
   gating, never remove the security rule.
-- `run_scene(...)` — dry-run by default; returns `blocked_needs_approval`,
+- `run_scene(...)`, dry-run by default; returns `blocked_needs_approval`,
   `dry_run`, or `ready` with the exact command list. This module never
   sends commands itself; dispatch is the caller's job after approval.
 
 ## Command builders implemented now
 
 - **Hue** (`HueCommands`): list lights, set on/brightness/colour
-  temperature, recall scene — CLIP v2 request descriptions with the
+  temperature, recall scene, CLIP v2 request descriptions with the
   app-key header as an env placeholder.
 - **Kasa** (`KasaCommands`): sysinfo, relay on/off, dimmer brightness,
-  energy meter — framed XOR-autokey TCP payloads for port 9999, with
+  energy meter, framed XOR-autokey TCP payloads for port 9999, with
   encrypt/decrypt round-trip tested against a fixture.
 - **Home Assistant** (`HomeAssistantCommands`): connection config
   (REST + WebSocket + MQTT), states, generic `call_service`, turn_on,
@@ -134,7 +134,7 @@ queue, every time, no standing permission.
 6. Integrator-exposed points are inventoried; nothing is assumed
    controllable because it exists in the house.
 7. Every dispatched command is audit-logged by the caller (who/what/
-   when/approval reference) — wiring requirement for the dispatch slice.
+   when/approval reference), wiring requirement for the dispatch slice.
 
 ## Rollout order
 
@@ -146,7 +146,7 @@ queue, every time, no standing permission.
 5. **Security brands:** read-only status via HA; approval-gated actions.
 6. **Integrator systems:** only with an exposed KNX/IP or processor
    interface agreed with Patobe / Lead Automation / Delan (or the
-   Crestron/Savant/Control4 dealer) — scope it into the project.
+   Crestron/Savant/Control4 dealer), scope it into the project.
 
 ## Coordinator wiring (next slices, not in this staging)
 

@@ -24,9 +24,9 @@ reimplementation.
 | `parse_m3u()` / `write_m3u()` | M3U and extended M3U playlists, including relative paths. |
 | `PlaybackSchedule` + `ScheduledPlaybackEngine` | Deterministic scheduler. `tick(now)` once a minute fires start, stop and volume-ramp steps exactly once each. |
 
-Volume note: VLC's interfaces use 0–512 where 256 is 100%.
+Volume note: VLC's interfaces use 0 to 512 where 256 is 100%.
 `percent_to_vlc_volume()` and `vlc_volume_to_percent()` convert both ways;
-the public API always speaks percent (0–200, so boost above 100% works).
+the public API always speaks percent (0 to 200, so boost above 100% works).
 
 ## Install VLC
 
@@ -74,7 +74,7 @@ A schedule is plain data and round-trips through JSON
 That reads as: weekdays (Monday is 0) at 06:30 start the playlist at 20%
 volume, ramp to 60% over 10 minutes, stop at 07:30. More shapes:
 
-- **Sleep timer:** `start_time: "22:00"`, `stop_time: "00:30"` — a stop
+- **Sleep timer:** `start_time: "22:00"`, `stop_time: "00:30"`, a stop
   earlier than the start is understood as after midnight. Ramp down with
   `volume_start: 50`, `volume_end: 10`, `ramp_minutes: 30` (the ramp runs
   from the start; a fade-out ending at the stop time is future work).
@@ -107,7 +107,7 @@ adapter launches VLC with `build_launch_command()` and sends
 why the whole scheduler is testable with no VLC and no sound. `tick()`
 also returns the events it fired (`start`, `volume`, `stop`) for the
 dashboard and audit log. If the machine was asleep through a start
-minute, that start is **not** replayed late — the log stays honest about
+minute, that start is **not** replayed late, the log stays honest about
 what actually played.
 
 ## Native embedding in the Tauri desktop app (plan)
@@ -139,7 +139,7 @@ core and the desktop app is a window onto it. Either way the rule holds:
 schedules fire only while the app (or its background service) is running.
 For playback that must survive the app being closed, register an OS-level
 job (Task Scheduler / launchd / systemd user timer) that launches VLC
-with the playlist — that is a deliberate, visible automation, not a
+with the playlist, that is a deliberate, visible automation, not a
 hidden daemon.
 
 ### Licensing, plainly
