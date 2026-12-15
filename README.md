@@ -499,14 +499,17 @@ Issues and pull requests are welcome.
 Use it, fork it, build your own life operating system on it. If it saves you
 from one missed renewal, it did its job.
 
-## Dashboard sync (v0.4.0)
+## Dashboard sync (v0.4.3)
 
 The hosted dashboard and this repo now match. The reference app in `app/index.html` shows the same shape with labelled demo data.
 
-- News ticker rolls horizontally like a TV news strip, Nigeria and global headlines, speed setting with default 130, locations, types and filters. See `docs/NEWS-TICKER.md`.
-- Every category is colour branded. The left bar drags to rearrange, order saved. Home is the general view. Tapping a category opens its dedicated view, ending with Digest, Notifications and Connection settings.
+- Home follows the original reference design: ticker, greeting, Ask bar, six key number cards, to-dos, what your AI did, family, coming up, health, money and daily regimen. Every panel, row, chip and card is clickable into its category. No settings or controls on Home.
+- Night and Day toggle sits top right under the ticker, on the greeting line. The choice is saved. A clean room starfield background, built from scratch with no copied assets, stays subtle behind panels in both modes.
+- News ticker rolls horizontally like a TV news strip, speed default 130, locations, types and filters. Sources now include Hacker News top stories, Product Hunt trending and Reddit trending topics beside Nigeria and global news. Every rolling headline is a clickable link to its original source. See `docs/NEWS-TICKER.md`.
+- Every category is colour branded. The left bar drags to rearrange, order saved. Tapping a category opens its dedicated view, ending with Digest, Notifications and Connection settings.
 - Voice notifications under Settings speak new notifications aloud when switched on, with priority queue and quiet hours 22:00 to 07:00. See `docs/VOICE.md`.
-- Music tab imports a public Spotify, Apple Music or YouTube playlist link, or a pasted song list, matches songs to YouTube public listings by itself to completion, no button, and streams in the dashboard. No Premium account and no developer account needed. See `docs/PLAYLIST-IMPORT.md` and `docs/MUSIC.md`.
+- Music is audio only through the official Spotify or Apple Music widget for the connected platform. Sign in inside the widget for full songs on a subscription. Signed out plays short previews. See `docs/MUSIC.md`.
+- Health category: set up a health profile with weight, height and goals, upload a medical test report or type a summary, and get daily healthy living recommendations for steps, sun exposure, sleep, water, vitamins, minerals and nutrition. Tick each one off, streaks are kept, and open items show up as notifications. See `docs/HEALTH-RECOMMENDATIONS.md`.
 - Smart Home lists 17 brands with honest connection tiers and a connect guide on every card. Home Lab registers hub, servers, services and network. See `docs/SMART-HOME.md`.
 
-Honest limits: voice speaks only while the dashboard is open. Private playlists need a public link or a pasted list. A YouTube match can be wrong or missing and is marked, never faked. The dashboard cannot reach a home network by itself, so it holds settings and recorded status while tokens stay in the vault. Full history in `CHANGELOG.md`.
+Honest limits: voice speaks only while the dashboard is open. Health recommendations are general healthy living guidance, not medical advice, and never replace a doctor. Reddit r/Nigeria and r/business returned no posts at last check, so those slots stay empty until posts arrive. Product Hunt shows rank, not vote counts, because the public feed carries no votes. The dashboard cannot reach a home network by itself, so it holds settings and recorded status while tokens stay in the vault. Full history in `CHANGELOG.md`.

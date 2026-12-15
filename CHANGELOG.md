@@ -7,6 +7,13 @@ Executive Assistant is a personal life dashboard to help one busy owner run
 health, money, family, documents and home admin with deterministic agents,
 an approval queue and bring your own AI.
 
+## [0.4.3] - Home design, ticker sources, health recommendations
+
+- Home restored to the original reference design, fully clickable into categories, with Night and Day toggle top right under the ticker on the greeting line, choice saved.
+- Clean room starfield background in day and night mode, subtle behind panels, no copied assets.
+- Ticker adds Hacker News top stories, Product Hunt trending and Reddit trending topics. Rolling headlines are clickable links to the original source. Honest notes: Reddit r/Nigeria and r/business returned no posts at last check; Product Hunt shows rank without vote counts.
+- Health category gains profile setup (weight, height, goals), medical report upload or typed summary, and daily recommendations for steps, sun exposure, sleep, water, vitamins, minerals and nutrition. Recommendations tick off as done, streaks are kept, and open items appear as notifications. General guidance only, not medical advice.
+
 ## [0.4.2] - Home notifications and music widget
 
 - Home shows notifications only. Category settings and controls live in each category. Notifications are clickable into their category and speak through the voice queue when voice is on.

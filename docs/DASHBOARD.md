@@ -34,6 +34,14 @@ Nothing personal ships in it.
 - Home Lab register: hub, servers, services and network entries with
   recorded status, saved in localStorage.
 
+- Home follows the original reference design and everything on it is
+  clickable into its category. Night and Day toggle sits top right under
+  the ticker on the greeting line and the choice is saved. A clean room
+  starfield background runs behind panels in both modes.
+- Health recommendations: profile setup, medical report upload or typed
+  summary, daily tick off list with streaks and notifications. See
+  `docs/HEALTH-RECOMMENDATIONS.md`.
+
 ## Honest limits
 
 - This is a reference front end with demo data. It does not read mail,
