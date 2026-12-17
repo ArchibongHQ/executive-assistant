@@ -38,6 +38,11 @@ Nothing personal ships in it.
   clickable into its category. Night and Day toggle sits top right under
   the ticker on the greeting line and the choice is saved. A clean room
   starfield background runs behind panels in both modes.
+- Live weather at the top of Home, using the saved profile location
+  from Settings, default Calabar. Current condition, feels like, low
+  and high, rain, humidity, wind, UV, air quality, sunrise, sunset,
+  hourly and five day outlook, alerts, source, refresh time and a
+  stale label when a refresh fails. See `docs/WEATHER.md`.
 - Health recommendations: profile setup, medical report upload or typed
   summary, daily tick off list with streaks and notifications. See
   `docs/HEALTH-RECOMMENDATIONS.md`.

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.5, 17 December 2026
+
+- Live weather report at the top of Home: current condition, feels like, low and high, rain chance, humidity, wind, UV index, air quality, sunrise and sunset, hourly outlook, five day outlook and alerts.
+- Weather uses the saved profile location, editable in Settings, defaulting to Calabar until the owner sets one.
+- Source and last refresh time are shown. A failed refresh keeps the last good report with a stale label. Missing fields show as unavailable, never guessed.
+- New `docs/WEATHER.md`. README and dashboard docs updated to match.
+
 ## v0.4.4, 15 December 2026
 
 - README rebuilt to master README template standard: status table, screenshots, workflow, architecture, standard procedure, agent skill and MCP, principles, repository map, development commands, core concepts, release builds, legal and full licence.
