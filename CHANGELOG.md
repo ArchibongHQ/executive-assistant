@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.0, 18 Dec 2026
+
+Top five dashboard additions. Morning and evening brief with Sunday weekly review. Habits and self improvement with streaks, heatmap and energy check in. Goals with months of freedom, shown as Unknown until the owner enters the figures. Subscriptions and bills radar, renewals and price rises as notifications, cancelling through the approval queue. Documents and expiry vault with warnings at 90, 30 and 7 days. Docs in docs/TOP-FIVE.md.
+
 ## v0.4.6, 18 Dec 2026
 
 Lists category in the dashboard. Wishlist and checklists loaded from the owner Apple Notes, 19 wishlist items and 11 checklist items, with tick off, priority and budget notes. Home shows open items as notifications. Price watch shows budget and last seen price with source and date, no background scraping claimed. Docs in docs/LISTS.md.
