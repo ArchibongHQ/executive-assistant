@@ -30,9 +30,9 @@ emergency readiness, and asks a human only where a human should decide.
 
 Maintainer: Peter Archibong (ArchibongHQ)
 
-**Status:** v0.4.6. Reference dashboard, triage, approval queue, heartbeat,
+**Status:** v0.5.0. Reference dashboard, triage, approval queue, heartbeat,
 news ticker, live weather, voice, music, smart home registry and health
-recommendations. Last verified: 17 December 2026. The hosted dashboard carries live data;
+recommendations. Last verified: 18 December 2026. The hosted dashboard carries live data;
 the reference dashboard in this repo runs on labelled demo data only.
 
 | Surface | State |
@@ -597,7 +597,7 @@ python3 -m http.server 8080 --directory app
 ## Release Builds
 
 Every release is on GitHub Releases with a zip attached, for example
-[v0.4.6](https://github.com/ArchibongHQ/executive-assistant/releases/tag/v0.4.6).
+[v0.5.0](https://github.com/ArchibongHQ/executive-assistant/releases/tag/v0.5.0).
 GitHub holds code and release downloads only. The dashboard itself runs
 where you host it.
 
@@ -633,7 +633,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Dashboard sync (v0.4.6)
+## Dashboard sync (v0.5.0)
+
+Top five additions: morning and evening brief with weekly review, habits with streaks and heatmap, goals with months of freedom reading Unknown until the owner enters the figures, subscriptions and bills radar with approval gated cancelling, and a documents expiry vault warning at 90, 30 and 7 days. See `docs/TOP-FIVE.md`.
+
 
 The hosted dashboard and this repo now match. The reference app in `app/index.html` shows the same shape with labelled demo data.
 
