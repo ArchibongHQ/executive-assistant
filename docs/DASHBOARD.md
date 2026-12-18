@@ -68,3 +68,5 @@ preferences, imported track list and home lab entries. Clear site data to
 reset everything.
 
 Lists category holds wishlist and checklist items with tick off, priority and budget notes. Open items show on Home as notifications. See LISTS.md.
+
+Top five additions: brief, habits, goals, subscriptions radar and documents expiry vault. Months of freedom reads Unknown until figures are entered. See TOP-FIVE.md.
