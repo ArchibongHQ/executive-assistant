@@ -66,3 +66,5 @@ Nothing personal ships in it.
 localStorage keys, all prefixed `ea.`: rail order, ticker speed, voice
 preferences, imported track list and home lab entries. Clear site data to
 reset everything.
+
+Lists category holds wishlist and checklist items with tick off, priority and budget notes. Open items show on Home as notifications. See LISTS.md.
