@@ -30,7 +30,7 @@ emergency readiness, and asks a human only where a human should decide.
 
 Maintainer: Peter Archibong (ArchibongHQ)
 
-**Status:** v0.4.5. Reference dashboard, triage, approval queue, heartbeat,
+**Status:** v0.4.6. Reference dashboard, triage, approval queue, heartbeat,
 news ticker, live weather, voice, music, smart home registry and health
 recommendations. Last verified: 17 December 2026. The hosted dashboard carries live data;
 the reference dashboard in this repo runs on labelled demo data only.
@@ -597,7 +597,7 @@ python3 -m http.server 8080 --directory app
 ## Release Builds
 
 Every release is on GitHub Releases with a zip attached, for example
-[v0.4.5](https://github.com/ArchibongHQ/executive-assistant/releases/tag/v0.4.5).
+[v0.4.6](https://github.com/ArchibongHQ/executive-assistant/releases/tag/v0.4.6).
 GitHub holds code and release downloads only. The dashboard itself runs
 where you host it.
 
@@ -633,11 +633,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Dashboard sync (v0.4.5)
+## Dashboard sync (v0.4.6)
 
 The hosted dashboard and this repo now match. The reference app in `app/index.html` shows the same shape with labelled demo data.
 
-- Live weather report at the top of Home: current condition, feels like, low and high, rain chance, humidity, wind, UV, air quality, sunrise and sunset, hourly and five day outlook, and alerts. It uses the saved profile location, editable in Settings, defaulting to Calabar until the owner sets one. Source and refresh time are shown, and a failed refresh keeps the last good report with a stale label. See `docs/WEATHER.md`.
+- Live weather report at the top of Home: current condition, feels like, low and high, rain chance, humidity, wind, UV, air quality, sunrise and sunset, hourly and five day outlook, and alerts. It uses the saved profile location, editable in Settings, defaulting to Calabar until the owner sets one. Source and refresh time are shown, and a failed refresh keeps the last good report with a stale label. See `docs/WEATHER.md, docs/LISTS.md`.
 - Home follows the original reference design: ticker, greeting, Ask bar, six key number cards, to-dos, what your AI did, family, coming up, health, money and daily regimen. Every panel, row, chip and card is clickable into its category. No settings or controls on Home.
 - Night and Day toggle sits top right under the ticker, on the greeting line. The choice is saved. A clean room starfield background, built from scratch with no copied assets, stays subtle behind panels in both modes.
 - News ticker rolls horizontally like a TV news strip, speed default 130, locations, types and filters. Sources now include Hacker News top stories, Product Hunt trending and Reddit trending topics beside Nigeria and global news. Every rolling headline is a clickable link to its original source. See `docs/NEWS-TICKER.md`.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.4.6, 18 Dec 2026
+
+Lists category in the dashboard. Wishlist and checklists loaded from the owner Apple Notes, 19 wishlist items and 11 checklist items, with tick off, priority and budget notes. Home shows open items as notifications. Price watch shows budget and last seen price with source and date, no background scraping claimed. Docs in docs/LISTS.md.
+
+
 ## v0.4.5, 17 December 2026
 
 - Live weather report at the top of Home: current condition, feels like, low and high, rain chance, humidity, wind, UV index, air quality, sunrise and sunset, hourly outlook, five day outlook and alerts.
