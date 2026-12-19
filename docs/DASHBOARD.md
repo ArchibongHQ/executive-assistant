@@ -70,3 +70,5 @@ reset everything.
 Lists category holds wishlist and checklist items with tick off, priority and budget notes. Open items show on Home as notifications. See LISTS.md.
 
 Top five additions: brief, habits, goals, subscriptions radar and documents expiry vault. Months of freedom reads Unknown until figures are entered. See TOP-FIVE.md.
+
+Grouped colour menu: Today, Life, Money and papers, House and System. Phone bottom tabs with a drawer for the full menu. Motion: rolling numbers, staggered entry, value flash, press feedback, smooth tab and drag, reduced motion respected. See MENU-AND-MOTION.md.

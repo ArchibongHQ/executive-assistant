@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.5.1, 19 Dec 2026
+
+Menu and motion build. Categories grouped in a colour menu: Today, Life, Money and papers, House and System, with badges, drag reorder and keyboard access. Phone layout uses bottom tabs plus a drawer for the full menu. Motion effects: rolling numbers, staggered panel entry, value change flash, press feedback, smooth tab and drag moves, 200 to 300 milliseconds, transform and opacity only, reduced motion respected, no scroll linked animation in work screens. Design sources probed: MotionSites, Publik Phigor gift page, React Bits, Watermelon UI, Kokonut UI, Apache ECharts and Anime.js, patterns applied clean room, no copied assets. Honest limit: an Instagram reel shared as a reference could not be read behind the signup wall, so nothing from it is in the dashboard. Docs in docs/MENU-AND-MOTION.md.
+
 ## v0.5.0, 18 Dec 2026
 
 Top five dashboard additions. Morning and evening brief with Sunday weekly review. Habits and self improvement with streaks, heatmap and energy check in. Goals with months of freedom, shown as Unknown until the owner enters the figures. Subscriptions and bills radar, renewals and price rises as notifications, cancelling through the approval queue. Documents and expiry vault with warnings at 90, 30 and 7 days. Docs in docs/TOP-FIVE.md.
