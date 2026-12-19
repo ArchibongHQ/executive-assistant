@@ -30,9 +30,9 @@ emergency readiness, and asks a human only where a human should decide.
 
 Maintainer: Peter Archibong (ArchibongHQ)
 
-**Status:** v0.5.0. Reference dashboard, triage, approval queue, heartbeat,
+**Status:** v0.5.1. Reference dashboard, triage, approval queue, heartbeat,
 news ticker, live weather, voice, music, smart home registry and health
-recommendations. Last verified: 18 December 2026. The hosted dashboard carries live data;
+recommendations. Last verified: 19 December 2026. The hosted dashboard carries live data;
 the reference dashboard in this repo runs on labelled demo data only.
 
 | Surface | State |
@@ -597,7 +597,7 @@ python3 -m http.server 8080 --directory app
 ## Release Builds
 
 Every release is on GitHub Releases with a zip attached, for example
-[v0.5.0](https://github.com/ArchibongHQ/executive-assistant/releases/tag/v0.5.0).
+[v0.5.1](https://github.com/ArchibongHQ/executive-assistant/releases/tag/v0.5.1).
 GitHub holds code and release downloads only. The dashboard itself runs
 where you host it.
 
@@ -633,7 +633,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Dashboard sync (v0.5.0)
+## Dashboard sync (v0.5.1)
+
+Grouped colour menu in five groups (Today, Life, Money and papers, House, System), phone bottom tabs with a drawer for the full menu, and motion effects: rolling numbers, staggered panel entry, value change flash, press feedback and smooth tab and drag moves at 200 to 300 milliseconds, reduced motion respected. Design sources probed before the build are listed in `docs/MENU-AND-MOTION.md`, with one honest limit: an Instagram reel shared as a reference sat behind a signup wall, so nothing from it was used.
 
 Top five additions: morning and evening brief with weekly review, habits with streaks and heatmap, goals with months of freedom reading Unknown until the owner enters the figures, subscriptions and bills radar with approval gated cancelling, and a documents expiry vault warning at 90, 30 and 7 days. See `docs/TOP-FIVE.md`.
 
